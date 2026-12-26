@@ -432,5 +432,33 @@ section p.note { margin: 22px 0 0; text-align: center; font-size: 18px; font-sty
 main iframe.figma { aspect-ratio: auto; height: 500px; border: 3px solid var(--pink); }
 .head .lede a { color: var(--pink-deep); }
 
+/* ---------- Concept design page ---------- */
+.bf-inv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0; }
+.bf-inv__item { padding: 16px 18px; border-radius: 14px; background: #f8b9de; box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.bf-inv__item:nth-child(4n+2) { background: #ddb9f7; }
+.bf-inv__item:nth-child(4n+3) { background: #f6f5b0; }
+.bf-inv__item:nth-child(4n) { background: #dff7c4; }
+.bf-inv__num { font-size: 12px; font-weight: 700; }
+main .bf-inv__item h3 { font-size: 15px; margin: 4px 0; }
+main .bf-inv__item p { margin: 0; font-size: 13px; line-height: 1.45; }
+.bf-step { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 28px; align-content: center; margin: 44px 0; }
+.bf-step > * { grid-column: 2; }
+.bf-step > figure, .bf-step > .as-col { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+.bf-step:nth-of-type(even) { grid-template-columns: 1fr 1.3fr; }
+.bf-step:nth-of-type(even) > * { grid-column: 1; }
+.bf-step:nth-of-type(even) > figure, .bf-step:nth-of-type(even) > .as-col { grid-column: 2; }
+.bf-label { align-self: end; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); }
+main .bf-step h3 { margin: 6px 0; }
+.bf-step p { align-self: start; }
+.bf-step img, .bf-device-styles img, .bf-styles img { display: block; width: 100%; }
+.as-col { display: grid; gap: 14px; }
+.as-col figure { margin: 0; }
+.bf-device-styles, .bf-styles { display: grid; gap: 14px; align-items: start; margin: 18px 0 8px; }
+.bf-device-styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bf-styles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bf-device-styles figure, .bf-styles figure { margin: 0; }
+section ol { margin-top: 8px; }
+@media (max-width: 800px) { .bf-inv { grid-template-columns: 1fr 1fr; } .bf-step, .bf-step:nth-of-type(even) { display: block; } .bf-step figure, .bf-step .as-col { margin-top: 14px; } .bf-styles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .bf-inv, .bf-device-styles { grid-template-columns: 1fr; } .bf-styles { grid-template-columns: 1fr 1fr; } }
 .head h1 { letter-spacing: -0.015em; font-kerning: normal; }
 .head .lede.strong { font-weight: 600; margin-top: 0%;}
