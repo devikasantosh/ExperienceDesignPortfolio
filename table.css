@@ -1,5 +1,6 @@
 /* ---------- Variables ---------- */
 :root {
+  --flap-tip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 58' preserveAspectRatio='none'%3E%3Cpath d='M0 0H150L82.1 52.5Q75 58 67.9 52.5Z'/%3E%3C/svg%3E");
   --bg: #1e1e1e;
   --cream: #fffbc2;
   --museum: #c677a5;
@@ -86,14 +87,14 @@ nav a:hover { opacity: .65; }
 .hero-env::before {
   content: ""; position: absolute; inset: 0; border-radius: 12px;
   background: color-mix(in srgb, var(--c) 86%, #000);
-  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  -webkit-mask: var(--flap-tip) top / 100% 60% no-repeat; mask: var(--flap-tip) top / 100% 60% no-repeat;
 }
 .hero-env.lift { --lifted: var(--lift); --r: 0deg; z-index: 10; box-shadow: 0 18px 36px rgba(0,0,0,.5); }
 @keyframes drop { from { transform: translateY(-110vh) rotate(var(--r)); opacity: 0; } }
 
 /* ---------- Envelope parts ---------- */
 .back, .pocket, .flap { position: absolute; left: 0; right: 0; }
-.back { top: 0; bottom: 0; border-radius: 12px; background: var(--c); }
+.back { top: 0; bottom: 0; border-radius: max(0px, 12px * (1 - var(--open))) max(0px, 12px * (1 - var(--open))) 12px 12px; background: var(--c); }
 .back::after {                                   /* inside of the envelope darkens as it opens */
   content: ""; position: absolute; inset: 0; border-radius: inherit;
   background: #000; opacity: calc(var(--open) * .2);
@@ -107,9 +108,13 @@ nav a:hover { opacity: .65; }
   transform: rotateX(calc(var(--open) * 180deg));
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
 }
-.flap i { position: absolute; inset: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.flap i {
+  position: absolute; inset: 0; background: var(--c);
+  border-radius: max(0px, 12px * (1 - var(--open))) max(0px, 12px * (1 - var(--open))) 0 0;
+  -webkit-mask: var(--flap-tip) center / 100% 100% no-repeat; mask: var(--flap-tip) center / 100% 100% no-repeat;
+}
 .flipped .flap { z-index: 1; filter: none; }
-.flipped .flap i { background: color-mix(in srgb, var(--c) 85%, #000); }
+.flipped .flap i { background: color-mix(in srgb, var(--c) 80%, #000); }
 
 /* polaroids live in a "slip" that hides anything poking out of the envelope until it is fully open */
 .slip { position: absolute; left: 0; right: 0; bottom: 0; height: 200%; overflow: hidden; pointer-events: none; }
@@ -122,13 +127,11 @@ nav a:hover { opacity: .65; }
   display: flex; flex-direction: column; overflow: hidden;
   padding: .9em .9em .7em; background: #ebebea; border-radius: .7em; color: #111; text-decoration: none; pointer-events: none;
   box-shadow: 0 3px 8px rgba(0,0,0,.25);
-  transform: translateY(var(--ty)) rotate(var(--r)) scale(var(--s));
+  transform: translateY(calc(var(--ty) - var(--peek, 0%))) rotate(var(--r)) scale(var(--s));
 }
-.is-open .poly { pointer-events: auto; transition: transform .4s cubic-bezier(.2,.9,.3,1.2), box-shadow .3s; }   /* hover easing only once open, so the opening itself stays crisp */
-.poly:hover, .poly:focus-visible {                      /* enlarge + straighten + pop out so it can be read */
-  --ty: calc(50% - var(--ew) * .323); --s: calc(.7 / var(--pwn)); --r: calc(var(--tilt) * -1);
-  z-index: 6; box-shadow: 0 20px 40px rgba(0,0,0,.5); outline: none;
-}
+.is-open .poly { pointer-events: auto; transition: transform .25s ease-out, box-shadow .25s; }   /* hover easing only once open, so the opening itself stays crisp */
+.poly:hover, .poly:focus-visible { --peek: 10%; box-shadow: 0 8px 18px rgba(0,0,0,.35); }   /* slides slightly out of the envelope; neighbours stay reachable */
+.poly:focus-visible { outline: 2px solid #111; outline-offset: -4px; }
 .poly > :not(.photo) { flex: none; }
 .poly .photo { flex: 1 1 0; min-height: 0; border: 1px solid #333; border-radius: .5em; background: #f4f4f3 center / cover; overflow: hidden; }
 .poly .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
