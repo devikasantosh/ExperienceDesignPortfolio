@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Props Fabrication · Devika Santosh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="Assets/favicon.png">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <nav>
+    <a href="index.html#projects">Work</a>
+    <a href="playground.html">Playground</a>
+    <a href="about.html">About</a>
+    <!-- replace the address below with your resume link; it opens in a new tab -->
+    <a href="https://drive.google.com/file/d/YOUR-RESUME-ID/view" target="_blank" rel="noopener noreferrer">Resume</a>
+  </nav>
+
+  <header class="head">
+    <h1>Props Fabrication</h1>
+    <p class="lede">Art Nouveau print prop design, 3D-printed telephone handsets, and conductive copper-strip audio hardware built for CMU School of Drama's <em>Titanic the Musical</em> pre-show lobby experience.</p>
+    <p class="client"><strong>CLIENT:</strong> CMU SCHOOL OF DRAMA · TEAM ENCORE</p>
+
+    <div class="letters">
+      <div class="info-card" style="--c:#ddb9f7; --r:-4deg">
+        <svg viewBox="0 0 40 46" aria-hidden="true"><rect x="2" y="2" width="36" height="42" rx="3" fill="#9a6fd0" stroke="#fff" stroke-width="3" stroke-dasharray="2.4 2.4"/><path d="M20.6 23.0L20.8 23.2L20.9 23.6L20.8 24.0L20.5 24.4L20.1 24.7L19.6 24.9L18.9 24.9L18.2 24.6L17.6 24.1L17.2 23.4L17.0 22.5L17.0 21.5L17.4 20.6L18.2 19.7L19.2 19.1L20.4 18.8L21.7 18.9L23.0 19.4L24.1 20.3L24.9 21.6L25.3 23.1L25.3 24.7L24.7 26.3L23.7 27.8L22.2 28.8L20.3 29.4L18.4 29.5L16.4 28.9L14.7 27.7L13.3 26.0L12.5 23.9L12.3 21.6L12.9 19.3L14.1 17.2L16.0 15.5L18.3 14.5L20.9 14.1L23.6 14.6L26.1 15.9L28.1 17.8L29.5 20.4L30.0 23.3L29.7 26.4L28.5 29.2L26.4 31.6L23.6 33.3" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Role:</b>Prop Designer, 3D Fabrication, Hardware Prototyping
+      </div>
+      <div class="info-card" style="--c:#f6f5b0; --r:3deg">
+        <svg viewBox="0 0 40 46" aria-hidden="true"><rect x="2" y="2" width="36" height="42" rx="3" fill="#5fd6cc" stroke="#fff" stroke-width="3" stroke-dasharray="2.4 2.4"/><path d="M20.6 23.0L20.8 23.2L20.9 23.6L20.8 24.0L20.5 24.4L20.1 24.7L19.6 24.9L18.9 24.9L18.2 24.6L17.6 24.1L17.2 23.4L17.0 22.5L17.0 21.5L17.4 20.6L18.2 19.7L19.2 19.1L20.4 18.8L21.7 18.9L23.0 19.4L24.1 20.3L24.9 21.6L25.3 23.1L25.3 24.7L24.7 26.3L23.7 27.8L22.2 28.8L20.3 29.4L18.4 29.5L16.4 28.9L14.7 27.7L13.3 26.0L12.5 23.9L12.3 21.6L12.9 19.3L14.1 17.2L16.0 15.5L18.3 14.5L20.9 14.1L23.6 14.6L26.1 15.9L28.1 17.8L29.5 20.4L30.0 23.3L29.7 26.4L28.5 29.2L26.4 31.6L23.6 33.3" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Timeline:</b>1 Semester (Spring 2025)
+      </div>
+      <div class="info-card" style="--c:#f8b9de; --r:2deg">
+        <svg viewBox="0 0 40 46" aria-hidden="true"><rect x="2" y="2" width="36" height="42" rx="3" fill="#c677a5" stroke="#fff" stroke-width="3" stroke-dasharray="2.4 2.4"/><path d="M20.6 23.0L20.8 23.2L20.9 23.6L20.8 24.0L20.5 24.4L20.1 24.7L19.6 24.9L18.9 24.9L18.2 24.6L17.6 24.1L17.2 23.4L17.0 22.5L17.0 21.5L17.4 20.6L18.2 19.7L19.2 19.1L20.4 18.8L21.7 18.9L23.0 19.4L24.1 20.3L24.9 21.6L25.3 23.1L25.3 24.7L24.7 26.3L23.7 27.8L22.2 28.8L20.3 29.4L18.4 29.5L16.4 28.9L14.7 27.7L13.3 26.0L12.5 23.9L12.3 21.6L12.9 19.3L14.1 17.2L16.0 15.5L18.3 14.5L20.9 14.1L23.6 14.6L26.1 15.9L28.1 17.8L29.5 20.4L30.0 23.3L29.7 26.4L28.5 29.2L26.4 31.6L23.6 33.3" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Reach:</b>~4,000 Guests Across 9 Sold-Out Shows
+      </div>
+      <div class="info-card" style="--c:#dff7c4; --r:-2deg">
+        <svg viewBox="0 0 40 46" aria-hidden="true"><rect x="2" y="2" width="36" height="42" rx="3" fill="#b79cf0" stroke="#fff" stroke-width="3" stroke-dasharray="2.4 2.4"/><path d="M20.6 23.0L20.8 23.2L20.9 23.6L20.8 24.0L20.5 24.4L20.1 24.7L19.6 24.9L18.9 24.9L18.2 24.6L17.6 24.1L17.2 23.4L17.0 22.5L17.0 21.5L17.4 20.6L18.2 19.7L19.2 19.1L20.4 18.8L21.7 18.9L23.0 19.4L24.1 20.3L24.9 21.6L25.3 23.1L25.3 24.7L24.7 26.3L23.7 27.8L22.2 28.8L20.3 29.4L18.4 29.5L16.4 28.9L14.7 27.7L13.3 26.0L12.5 23.9L12.3 21.6L12.9 19.3L14.1 17.2L16.0 15.5L18.3 14.5L20.9 14.1L23.6 14.6L26.1 15.9L28.1 17.8L29.5 20.4L30.0 23.3L29.7 26.4L28.5 29.2L26.4 31.6L23.6 33.3" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Tools:</b>Figma, 3D Printing, Copper Conductive Tape, Sensors
+      </div>
+    </div>
+  </header>
+
+  <div class="hero-media">
+    <div class="frame">
+      <img src="Assets/fabrication-bg.png" alt="Titanic the Musical pre-show props fabrication overview" class="project-gif">
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="side" aria-label="Case study sections">
+      <a href="#overview" class="group">OVERVIEW</a>
+      <a href="#overview">Prop Fabrication</a>
+      <a href="#tabloid" class="group">PAPER PROPS</a>
+      <a href="#tabloid">Tabloid</a>
+      <a href="#luggage-tags">Luggage Tags</a>
+      <a href="#violin-engraving">Violin Engraving</a>
+      <a href="#medicine-bottle">Medicine Bottle</a>
+      <a href="#wine-bottle">Wine Bottle</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#music-brochure">Music Program</a>
+      <a href="#music-setlist">Music Setlist</a>
+      <a href="#menu">Dining Menus</a>
+      <a href="#launch">Launch Stubs</a>
+      <a href="#letters">Letters &amp; Telegrams</a>
+      <a href="#3d" class="group">3D &amp; LIVE SHOW</a>
+      <a href="#3d">3D-Printed Handsets</a>
+      <a href="#lobby-experience">Lobby Experience</a>
+      <a href="#team-encore">Team Encore Branding</a>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <h2 class="title">Graphic Design — Prop Fabrication</h2>
+        <p>I designed paper props for print on Figma to fit the Art Nouveau time period and replicated historical tickets, luggage tags, and bottle labels, while also creating tabloids, music programs, and magazines from scratch.</p>
+
+        <figure>
+          <img src="Assets/props-figma.png" alt="Overview of Figma workspace for Titanic paper props" class="art-item">
+          <figcaption>Fabrication on Figma.</figcaption>
+        </figure>
+
+        <h4>Closeup Props</h4>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/props1.jpg" alt="Printed music program prop" class="art-item"></figure>
+          <figure><img src="Assets/props2.jpg" alt="Violin engraving prop closeup" class="art-item"></figure>
+          <figure><img src="Assets/props3.png" alt="Luggage tag prop closeup" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/props7.png" alt="Period prop detail" class="art-item"></figure>
+          <figure><img src="Assets/props5.png" alt="Medicine bottle prop" class="art-item"></figure>
+          <figure><img src="Assets/props6.png" alt="1858 Moet et Chandon wine bottle prop" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/props4.jpg" alt="Printed tabloid prop" class="art-item"></figure>
+          <figure><img src="Assets/props8.jpg" alt="Printed tabloid spread" class="art-item"></figure>
+          <figure><img src="Assets/props9.jpg" alt="Passenger prop detail" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/props10.jpg" alt="Tea-stained music setlist and brochure" class="art-item"></figure>
+          <figure><img src="Assets/props11.jpg" alt="Stationery and prop closeup" class="art-item"></figure>
+          <figure><img src="Assets/props12.jpg" alt="Captain's dining menus and launch stubs" class="art-item"></figure>
+        </div>
+      </section>
+
+      <section id="tabloid">
+        <h2 class="title">Tabloid</h2>
+        <p>Designed for second-class passenger Alice Beane, who dreams of being first class and knows all the latest gossip about the affluent!</p>
+
+        <h4>Figma Design</h4>
+        <div class="as-row as-row--4">
+          <figure><img src="Assets/Props/Tabloid/0.png" alt="Tabloid page 1" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/1.png" alt="Tabloid page 2" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/2.png" alt="Tabloid page 3" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/3.png" alt="Tabloid page 4" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--4">
+          <figure><img src="Assets/Props/Tabloid/4.png" alt="Tabloid page 5" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/5.png" alt="Tabloid page 6" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/6.png" alt="Tabloid page 7" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/7.png" alt="Tabloid page 8" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/Props/Tabloid/8.png" alt="Tabloid page 9" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/9.png" alt="Tabloid page 10" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/10.png" alt="Tabloid page 11" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/Props/Tabloid/11.png" alt="Tabloid page 12" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/12.png" alt="Tabloid page 13" class="art-item"></figure>
+          <figure><img src="Assets/Props/Tabloid/13.png" alt="Tabloid page 14" class="art-item"></figure>
+        </div>
+
+        <h4>Final Physical Prop</h4>
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/props4.jpg" alt="Printed tabloid cover" class="art-item"></figure>
+          <figure><img src="Assets/props8.jpg" alt="Printed tabloid inside pages" class="art-item"></figure>
+        </div>
+      </section>
+
+      <section id="luggage-tags">
+        <h2 class="title">Luggage Tags</h2>
+        <p>Fixed on each luggage piece so guests could identify the passengers and their class.</p>
+
+        <figure>
+          <img src="Assets/Props/Baggage Tags/inspo and work.png" alt="Baggage tags historical inspiration and Figma workspace" class="art-item">
+          <figcaption>Historical inspiration and tag design iteration.</figcaption>
+        </figure>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/Baggage Tags/1-room.png" alt="First class stateroom tag" class="art-item"></figure>
+          <figure><img src="Assets/Props/Baggage Tags/2-room.png" alt="Second class stateroom tag" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/Baggage Tags/3-room.png" alt="Third class stateroom tag" class="art-item"></figure>
+          <figure><img src="Assets/Props/Baggage Tags/baggage tag.png" alt="White Star Line baggage tag" class="art-item"></figure>
+        </div>
+        <figcaption>Figma designs.</figcaption>
+
+        <figure>
+          <img src="Assets/props3.png" alt="Final printed luggage tag attached to suitcase" class="art-item">
+          <figcaption>Final physical prop.</figcaption>
+        </figure>
+      </section>
+
+      <section id="violin-engraving">
+        <h2 class="title">Violin Engraving</h2>
+        <p>Recreating a real-life item with paper. Bandleader Wallace Hartley, who had just gotten engaged to his fiancée Maria Robinson before the sinking, played a violin gifted to him by her with an inscription engraved on the tailpiece. The violin was recovered after the sinking, and we recreated the engraving with a paper printout mounted to the instrument's tailpiece.</p>
+
+        <figure>
+          <img src="Assets/Props/Violin/working.png" alt="Violin tailpiece engraving Figma design" class="art-item">
+          <figcaption>Figma design.</figcaption>
+        </figure>
+
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/props2.jpg" alt="Violin tailpiece prop closeup" class="art-item"></figure>
+          <figure><img src="Assets/Props/Violin/IMG20250423181438.jpg" alt="Violin tailpiece detail 1" class="art-item"></figure>
+          <figure><img src="Assets/Props/Violin/IMG20250423181443.jpg" alt="Violin tailpiece detail 2" class="art-item"></figure>
+        </div>
+
+        <figure>
+          <img src="Assets/Props/Violin/violin.gif" alt="Final violin prop in use" class="art-item">
+          <figcaption>Final physical prop.</figcaption>
+        </figure>
+      </section>
+
+      <section id="medicine-bottle">
+        <h2 class="title">Medicine Bottle &amp; Prescription</h2>
+        <p>Created for elderly first-class passenger Ida Straus, who was travelling along the French Riviera with her husband and was in poor health.</p>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/Medicine Bottle/inspo-1.png" alt="Historical medicine bottle reference" class="art-item"></figure>
+          <figure><img src="Assets/Props/Medicine Bottle/design-1.png" alt="Medicine bottle label Figma design" class="art-item"></figure>
+        </div>
+        <figcaption>Figma designs — medicine bottle.</figcaption>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/props2.jpg" alt="Prescription detail" class="art-item"></figure>
+          <figure><img src="Assets/Props/Medicine Bottle/inspo-2.png" alt="Prescription label Figma design" class="art-item"></figure>
+        </div>
+        <figcaption>Figma designs — prescription label.</figcaption>
+
+        <figure>
+          <img src="Assets/props5.png" alt="Final physical medicine bottle and prescription prop" class="art-item">
+          <figcaption>Final physical prop.</figcaption>
+        </figure>
+      </section>
+
+      <section id="wine-bottle">
+        <h2 class="title">Wine Bottle</h2>
+        <p>Transforming a modern wine bottle into an 1858 Moët et Chandon, created for first-class passengers Isidor and Ida Straus.</p>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/Wine/inspo.png" alt="1858 Moet et Chandon reference label" class="art-item"></figure>
+          <figure><img src="Assets/Props/Wine/final.png" alt="Recreated wine label in Figma" class="art-item"></figure>
+        </div>
+        <figcaption>Figma designs — wine bottle label.</figcaption>
+
+        <figure>
+          <img src="Assets/props6.png" alt="Final physical wine bottle prop" class="art-item">
+          <figcaption>Final physical prop — we also added a long strip of black tape along the neck for a more refined period look.</figcaption>
+        </figure>
+      </section>
+
+      <section id="tickets">
+        <h2 class="title">Tickets</h2>
+        <p>Tickets for all passengers' suitcases to help guests identify each character and their class. We pinned edited black-and-white photographs of the actual cast members to these.</p>
+
+        <figure>
+          <img src="Assets/Props/tickets-v1.png" alt="Tickets Figma design version 1" class="art-item">
+          <figcaption>Figma designs — tickets (Version 1).</figcaption>
+        </figure>
+
+        <figure>
+          <img src="Assets/Props/tickets-v2.png" alt="Tickets Figma design version 2" class="art-item">
+          <figcaption>Figma designs — tickets (Version 2). Edited historical templates to customize passenger class, boarding location, and ticket numbers.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="Assets/Props/IMG20250423182427.jpg" alt="Final ticket prop with black-and-white cast portrait" class="art-item">
+          <figcaption>Final prop, paired with a photograph of the actor in character.</figcaption>
+        </figure>
+      </section>
+
+      <section id="music-brochure">
+        <h2 class="title">Music Program Brochure</h2>
+        <p>Brochure for a period music programme Wallace Hartley may have attended — Art Nouveau-inspired, incorporating authentic advertisements from the era.</p>
+
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/Props/Music Program/14.png" alt="Music program brochure page 1" class="art-item"></figure>
+          <figure><img src="Assets/Props/Music Program/15.png" alt="Music program brochure page 2" class="art-item"></figure>
+          <figure><img src="Assets/Props/Music Program/16.png" alt="Music program brochure page 3" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/Props/Music Program/17.png" alt="Music program brochure page 4" class="art-item"></figure>
+          <figure><img src="Assets/Props/Music Program/18.png" alt="Music program brochure page 5" class="art-item"></figure>
+          <figure><img src="Assets/Props/Music Program/19.png" alt="Music program brochure page 6" class="art-item"></figure>
+        </div>
+        <figcaption>Figma designs.</figcaption>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/props1.jpg" alt="Printed music program brochure exterior" class="art-item"></figure>
+          <figure><img src="Assets/props10.jpg" alt="Printed music program brochure interior" class="art-item"></figure>
+        </div>
+        <figcaption>Final physical prop.</figcaption>
+      </section>
+
+      <section id="music-setlist">
+        <h2 class="title">Music Setlist</h2>
+        <p>Also for bandmaster Wallace Hartley, a music setlist for the evening. The final prop was aged with tea and finished with handwritten annotations.</p>
+
+        <div class="as-row as-row--2">
+          <figure>
+            <img src="Assets/Props/Music Program/Musician - Set List.png" alt="Music setlist Figma design" class="art-item">
+            <figcaption>Figma design</figcaption>
+          </figure>
+          <figure>
+            <img src="Assets/props10.jpg" alt="Tea-aged physical music setlist prop" class="art-item">
+            <figcaption>Final physical prop</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="menu">
+        <h2 class="title">Dining Menus</h2>
+        <p>Menus for all passenger classes, complete with handwritten annotations and edits made by the Captain for his suitcase.</p>
+
+        <figure>
+          <img src="Assets/Props/DiningMenus.png" alt="Dining menus Figma design" class="art-item">
+          <figcaption>Figma design.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="Assets/props12.jpg" alt="Final printed dining menus in Captain's suitcase" class="art-item">
+          <figcaption>Final physical prop.</figcaption>
+        </figure>
+      </section>
+
+      <section id="launch">
+        <h2 class="title">Launch Stubs</h2>
+        <p>For the Captain's suitcase — commemorative items from the launch of the ship and the luncheon held to celebrate it a year before it set sail.</p>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/LaunchStub.png" alt="Launch stub Figma design" class="art-item"></figure>
+          <figure><img src="Assets/props12.jpg" alt="Final physical launch stubs in top-left corner" class="art-item"></figure>
+        </div>
+        <figcaption>Figma design and final physical props (top-left corner).</figcaption>
+      </section>
+
+      <section id="letters">
+        <h2 class="title">Letters &amp; Telegrams</h2>
+        <p>Stationery bearing the ship and White Star Line regalia, which we later hand-wrote on, alongside period telegrams written and printed for the Marconi Room station.</p>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/Letters.png" alt="White Star Line stationery Figma design" class="art-item"></figure>
+          <figure><img src="Assets/Props/IMG20250423181516.jpg" alt="Handwritten period letter prop" class="art-item"></figure>
+        </div>
+        <figcaption>Letters — Figma design and final physical props.</figcaption>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/Props/telegram.png" alt="Marconi telegram Figma design" class="art-item"></figure>
+          <figure><img src="Assets/Props/IMG20250423182514.jpg" alt="Printed and handwritten telegram prop" class="art-item"></figure>
+        </div>
+        <figcaption>Telegrams — Figma design and final physical props.</figcaption>
+      </section>
+
+      <section id="3d">
+        <h2 class="title">3D Printing &amp; Audio Interactions</h2>
+        <p>I also designed and 3D printed period-accurate telephone receivers to house our audio speakers, after playtesting revealed that our original, anachronistic phone handsets looked out of place and weren't loud enough.</p>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/3d1.jpg" alt="3D printed 1900s telephone receivers" class="art-item"></figure>
+          <figure><img src="Assets/3d2 1.png" alt="3D CAD model of speaker receiver and holder" class="art-item"></figure>
+        </div>
+        <figcaption>3D printing our speakers and holders.</figcaption>
+
+        <div class="callout">
+          <strong>Hardware Iteration — Solving Receiver Orientation:</strong>
+          <ul>
+            <li><strong>Problem:</strong> Guests might not place the telephone receivers back in the exact orientation required by magnetic reed switches, breaking the circuit unintentionally.</li>
+            <li><strong>Design Thinking:</strong> How do we make orientation irrelevant? The most reliable physical interaction works regardless of how guests pick up or set down the object.</li>
+            <li><strong>Solution:</strong> Added <strong>copper strips</strong> all along the receiver and its cradle so the circuit closes no matter which way it's rotated—only reading as "open" to trigger audio when lifted off the holder.</li>
+          </ul>
+        </div>
+
+        <div class="as-row as-row--2">
+          <figure><img src="Assets/sensor1.jpg" alt="Early magnetic sensor test" class="art-item"></figure>
+          <figure><img src="Assets/sensor2.jpg" alt="Conductive copper strip switch test" class="art-item"></figure>
+        </div>
+        <figcaption>Testing with (1) magnetic sensors and (2) copper strips as a conductor to detect when the earpieces are picked up vs. put down.</figcaption>
+
+        <figure>
+          <img src="Assets/speakers2.jpg" alt="3D-printed earpieces mounted on the final luggage installation" class="art-item">
+          <figcaption>Earpieces mounted on the final luggage installation!</figcaption>
+        </figure>
+      </section>
+
+      <section id="lobby-experience">
+        <h2 class="title">Final Lobby Experience</h2>
+        <p>In April 2025, the lobby opened for <em>Titanic the Musical</em> across nine sold-out shows, welcoming ~4,000 guests and revealing surprising patterns in how audiences interacted with the luggage stations. <em>(Videos directed and filmed by Sarah Wille, producer.)</em></p>
+
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/reaction1.jpg" alt="Guest reaction at pre-show installation 1" class="art-item"></figure>
+          <figure><img src="Assets/reaction2.jpg" alt="Guest reaction at pre-show installation 2" class="art-item"></figure>
+          <figure><img src="Assets/reaction3.jpg" alt="Guest reaction at pre-show installation 3" class="art-item"></figure>
+        </div>
+        <div class="as-row as-row--3">
+          <figure><img src="Assets/reaction4.jpg" alt="Guest reaction at pre-show installation 4" class="art-item"></figure>
+          <figure><img src="Assets/reaction5.jpg" alt="Guest reaction at pre-show installation 5" class="art-item"></figure>
+          <figure><img src="Assets/reaction6.jpg" alt="Guest reaction at pre-show installation 6" class="art-item"></figure>
+        </div>
+        <figcaption>Guest reactions! <em>(Photographer: Jose Mireles)</em></figcaption>
+
+        <div style="padding:56.25% 0 0 0;position:relative;margin-top:24px;"><iframe
+            src="https://player.vimeo.com/video/1076842560?h=122f5f77de&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+            frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Alice and Edgar Beane - demonstrated by Jasmin"></iframe></div>
+        <figcaption>Alice and Edgar Beane — demonstrated by Jasmin.</figcaption>
+
+        <div style="padding:56.25% 0 0 0;position:relative;margin-top:24px;"><iframe
+            src="https://player.vimeo.com/video/1076842598?h=a70ebab658&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+            frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Wallace Hartley - demonstrated by Devika"></iframe></div>
+        <figcaption>Wallace Hartley — demonstrated by Devika.</figcaption>
+
+        <div style="padding:56.25% 0 0 0;position:relative;margin-top:24px;"><iframe
+            src="https://player.vimeo.com/video/1076842588?h=4b183c90cc&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+            frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Marconi Room Telegram Station - Demonstrated by Anna"></iframe></div>
+        <figcaption>Marconi Room Telegram Station — demonstrated by Anna.</figcaption>
+      </section>
+
+      <section id="team-encore">
+        <h2 class="title">Project Design Production</h2>
+        <p>My role also involved designing the project's logo, poster, and half-sheets introducing visiting guests at the ETC to our team and installation. Presenting... <strong>Team Encore</strong>!</p>
+
+        <div class="as-row as-row--2">
+          <figure>
+            <img src="Assets/encore_halfsheet_option2-1.png" alt="Team Encore half-sheet flyer option" class="art-item">
+            <figcaption>Half-sheet flyer (front)</figcaption>
+          </figure>
+          <figure>
+            <img src="Assets/encore-halfsheet.png" alt="Team Encore half-sheet flyer back" class="art-item">
+            <figcaption>Half-sheet flyer (back)</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="others">
+    <h2>Check out some of my other projects!</h2>
+    <div class="next-projects-container">
+      <div class="next-project-preview">
+        <a href="encore.html">
+          <div class="preview-left">
+            <img src="Assets/encore.png" alt="Next Project">
+            <div class="next-project-info">
+              <h3>Experience Design</h3>
+              <p>An in-depth dive into the same project, covering user-research, experience design, and the final installation!</p>
+            </div>
+          </div>
+          <div class="preview-right">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <div class="next-project-preview">
+        <a href="ui.html">
+          <div class="preview-left">
+            <img src="Assets/uicover.png" alt="Next Project">
+            <div class="next-project-info">
+              <h3>UI Design</h3>
+              <p>Extracurricular projects - mobile UI design, web-based UI, and UI programming for games. Features a music application UI that won second place in a design hackathon.</p>
+            </div>
+          </div>
+          <div class="preview-right">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <div class="next-project-preview">
+        <a href="transformational.html">
+          <div class="preview-left">
+            <img src="Assets/transformational.gif" alt="Next Project">
+            <div class="next-project-info">
+              <h3>Transformational Design</h3>
+              <p>Transformational design pitch for an exhibit highlighting human complicity created as part of CMU's Entertainment Technology Fundamentals class.</p>
+            </div>
+          </div>
+          <div class="preview-right">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-end"></div>
+
+<!-- ============ COPY FROM HERE (footer markup) ============ -->
+<footer class="footer" id="footer">
+  <h2>devika santosh <small>2026</small></h2>
+  <p class="made">made with <span role="img" aria-label="love letter">💌</span></p>
+
+  <div class="postcard">
+    <form class="pc-msg" id="pcForm">
+      <p class="pc-hi" id="pcStatus" role="status" aria-live="polite">say hello!</p>
+      <input type="text" name="name" placeholder="your name" autocomplete="name" aria-label="Your name" maxlength="80">
+      <input type="email" name="email" placeholder="your email" autocomplete="email" aria-label="Your email" maxlength="120" required>
+      <textarea name="message" placeholder="write me a note…" aria-label="Your message" maxlength="600" required></textarea>
+      <input class="pc-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="pc-send">send →</button>
+    </form>
+    <div class="pc-side">
+      <svg class="pc-stamp" viewBox="0 0 40 46" aria-hidden="true"><rect x="2" y="2" width="36" height="42" rx="3" fill="#c677a5" stroke="#fffdf8" stroke-width="3" stroke-dasharray="2.4 2.4"/><path d="M20.6 23.0L20.8 23.2L20.9 23.6L20.8 24.0L20.5 24.4L20.1 24.7L19.6 24.9L18.9 24.9L18.2 24.6L17.6 24.1L17.2 23.4L17.0 22.5L17.0 21.5L17.4 20.6L18.2 19.7L19.2 19.1L20.4 18.8L21.7 18.9L23.0 19.4L24.1 20.3L24.9 21.6L25.3 23.1L25.3 24.7L24.7 26.3L23.7 27.8L22.2 28.8L20.3 29.4L18.4 29.5L16.4 28.9L14.7 27.7L13.3 26.0L12.5 23.9L12.3 21.6L12.9 19.3L14.1 17.2L16.0 15.5L18.3 14.5L20.9 14.1L23.6 14.6L26.1 15.9L28.1 17.8L29.5 20.4L30.0 23.3L29.7 26.4L28.5 29.2L26.4 31.6L23.6 33.3" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <ul class="pc-lines">
+        <li><a href="https://www.linkedin.com/in/devikasantosh/"><svg class="pc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>linkedin.com/in/devikasantosh</span></a></li>
+        <li><a href="https://github.com/devikasantosh"><svg class="pc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>github.com/devikasantosh</span></a></li>
+        <li><a href="https://www.behance.net/devikasantosh"><svg class="pc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg><span>behance.net/devikasantosh</span></a></li>
+        <li><a href="mailto:devikasantosh@gmail.com"><svg class="pc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6.5L21 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>devikasantosh@gmail.com</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ground"></div>
+  <span class="hint" id="hint">click the mailbox · drag a letter in</span>
+
+  <button class="mailbox" id="mailbox" aria-label="Open the mailbox">
+    <svg viewBox="0 0 100 170" aria-hidden="true">
+      <path d="M10 154v6a30 8 0 0 0 60 0v-6z" fill="#d77bb3"/>
+      <ellipse cx="40" cy="154" rx="30" ry="8" fill="#f4b6dc" stroke="#d77bb3"/>
+      <rect x="35.5" y="54" width="9" height="100" fill="#d9c2f5" stroke="#b79cf0"/>
+      <rect x="39" y="16" width="2" height="10" fill="#b79cf0"/><circle cx="40" cy="14" r="4.5" fill="#b03a7f"/>
+      <path d="M22 56V40Q22 22 40 22H80V56Z" fill="#f9b9de" stroke="#ee94c6"/>
+      <rect x="80" y="22" width="17" height="34" rx="3" fill="#5c1d44"/>
+      <rect class="door" x="80" y="22" width="17" height="34" rx="3" fill="#c0508f"/>
+      <g class="flag"><rect x="56.5" y="2" width="3" height="20" fill="#d9c2f5" stroke="#b79cf0" stroke-width=".6"/><rect x="59.5" y="3" width="12" height="8" fill="#f9b9de" stroke="#ee94c6"/></g>
+    </svg>
+  </button>
+</footer>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+(function () {
+  /* --- 1. SIDEBAR SCROLL-SPY (with bottom-of-page & sidebar auto-scroll fix) --- */
+  const side = document.querySelector('.side');
+  const sideLinks = side ? Array.from(side.querySelectorAll('a[href^="#"]')) : [];
+  const sections = sideLinks
+    .map(a => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter(item => item.el);
+
+  function updateSidebar() {
+    if (!sections.length) return;
+    const triggerY = window.innerHeight * 0.35;
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+
+    let active = sections[0];
+    if (atBottom) {
+      active = sections[sections.length - 1];
+    } else {
+      for (const item of sections) {
+        if (item.el.getBoundingClientRect().top <= triggerY) {
+          active = item;
+        }
+      }
+    }
+
+    sideLinks.forEach(a => {
+      const isCurrent = a === active.link;
+      a.classList.toggle('active', isCurrent);
+      a.classList.toggle('is-current', isCurrent);
+      if (isCurrent) {
+        a.setAttribute('aria-current', 'true');
+        /* Keep active link visible inside scrollable sidebar */
+        const linkTop = a.offsetTop;
+        const linkBottom = linkTop + a.offsetHeight;
+        if (linkTop < side.scrollTop || linkBottom > side.scrollTop + side.clientHeight) {
+          side.scrollTo({ top: linkTop - side.clientHeight / 2, behavior: 'smooth' });
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateSidebar, { passive: true });
+  window.addEventListener('resize', updateSidebar);
+  updateSidebar();
+
+  /* --- 2. IMAGE LIGHTBOX OVERLAY --- */
+  const imgs = Array.from(document.querySelectorAll('main figure img, main img.art-item'));
+  if (!imgs.length) return;
+
+  let overlay = document.getElementById('ds-lightbox');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'ds-lightbox';
+    overlay.style.cssText = [
+      'position:fixed', 'inset:0', 'z-index:9999',
+      'background:rgba(20, 14, 18, 0.9)', 'backdrop-filter:blur(6px)',
+      'display:none', 'align-items:center', 'justify-content:center',
+      'flex-direction:column', 'padding:24px', 'cursor:zoom-out'
+    ].join(';');
+    overlay.innerHTML = `
+      <button type="button" id="ds-lb-close" aria-label="Close" style="position:fixed;top:18px;right:24px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;line-height:1;">&times;</button>
+      <button type="button" id="ds-lb-prev" aria-label="Previous" style="position:fixed;left:18px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.14);border:none;color:#fff;font-size:24px;width:44px;height:44px;border-radius:50%;cursor:pointer;">&#10094;</button>
+      <img id="ds-lb-img" alt="" style="max-width:90vw;max-height:80vh;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.45);cursor:default;">
+      <p id="ds-lb-cap" style="color:#f7eef3;margin-top:14px;font-size:0.95rem;text-align:center;max-width:70ch;"></p>
+      <button type="button" id="ds-lb-next" aria-label="Next" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.14);border:none;color:#fff;font-size:24px;width:44px;height:44px;border-radius:50%;cursor:pointer;">&#10095;</button>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  const lbImg = document.getElementById('ds-lb-img');
+  const lbCap = document.getElementById('ds-lb-cap');
+  let idx = 0;
+
+  function show(i) {
+    idx = (i + imgs.length) % imgs.length;
+    const target = imgs[idx];
+    lbImg.src = target.currentSrc || target.src;
+    lbImg.alt = target.alt || '';
+    const fig = target.closest('figure');
+    const cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.textContent = cap ? cap.textContent.trim() : (target.alt || '');
+    overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  imgs.forEach((im, i) => {
+    im.style.cursor = 'zoom-in';
+    im.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(i);
+    });
+  });
+
+  document.getElementById('ds-lb-close').addEventListener('click', close);
+  document.getElementById('ds-lb-prev').addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+  document.getElementById('ds-lb-next').addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
+  lbImg.addEventListener('click', (e) => e.stopPropagation());
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (overlay.style.display !== 'flex') return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+<script src="footer.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

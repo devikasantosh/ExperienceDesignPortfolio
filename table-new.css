@@ -240,3 +240,11 @@ nav a:hover { opacity: .65; }
 .address { white-space: normal; width: max-content; max-width: 62%; text-align: center; line-height: 1.15; }
 @media (max-width: 700px) { .address { max-width: 92%; top: 56%; } }
 .address { text-wrap: balance; }
+
+/* ---------- role filter: little cream stamps ---------- */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 1300px; margin: 0 auto 90px; }
+.filters button { font: 600 14px "Poppins", system-ui, sans-serif; color: #1e1e1e; background: #fdfbf4; cursor: pointer; padding: 9px 18px; border: 3px dotted #1e1e1e; border-radius: 6px; box-shadow: 0 0 0 3px #fdfbf4, 0 4px 10px rgba(0,0,0,.35); transition: transform .2s; }
+.filters button:hover { transform: translateY(-2px) rotate(-2deg); }
+.filters button[aria-pressed="true"] { background: var(--museum); box-shadow: 0 0 0 3px var(--museum), 0 4px 10px rgba(0,0,0,.35); }
+.filters button:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
+.card[hidden], .group[hidden] { display: none !important; }
