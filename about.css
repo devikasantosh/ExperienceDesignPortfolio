@@ -262,11 +262,12 @@ nav a:hover { opacity: .6; }
 }
 
 /* Handwritten notes on full-width envelope address lines */
+/* Handwritten notes on full-width envelope address lines */
 .phil-notes {
-  --lh: 36px;
+  --lh: 28px;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--lh) * 0.5);
+  gap: var(--lh); /* Must be a whole multiple of --lh so lines stay in sync */
   margin-top: 10px;
   transform: rotate(2deg);
   background-image: repeating-linear-gradient(
@@ -276,7 +277,7 @@ nav a:hover { opacity: .6; }
     rgba(108, 56, 148, 0.48) calc(var(--lh) - 1.5px),
     rgba(108, 56, 148, 0.48) var(--lh)
   );
-  background-position: 0 -4px;
+  background-position: 0 -2px;
 }
 
 .phil-notes p {
@@ -284,7 +285,7 @@ nav a:hover { opacity: .6; }
   font-size: 22px;
   font-weight: 400;
   line-height: var(--lh);
-  color: #706E71;
+  color: #706e71;
   margin: 0;
 }
 
@@ -317,7 +318,7 @@ nav a:hover { opacity: .6; }
 }
 
 .pol-2 {
-  transform: rotate(14deg) translate(-12px, 118px);
+  transform: rotate(14deg) translate(-12px, 8px);
   z-index: 2;
 }
   .phil-pol {
