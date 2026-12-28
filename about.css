@@ -442,3 +442,33 @@ nav a:hover { opacity: .6; }
 @media (prefers-reduced-motion: reduce) {
   .card, .chev, .archetype-card, .board-polaroid { transition: none; }
 }
+
+html, body {
+  overscroll-behavior-y: none;
+}
+
+.about {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 0 24px;
+  overflow: clip;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.card {
+  --x: 0%; --y: 0%; --r: 0deg;
+  position: absolute; inset: 0; container-type: inline-size;
+  background: var(--c); color: var(--ink); border-radius: calc(var(--cw) * .04);
+  box-shadow: 0 10px 26px rgba(0,0,0,.22);
+  transform: translate3d(var(--x), var(--y), 0) rotate(var(--r));
+  will-change: transform;
+  backface-visibility: hidden;
+  z-index: calc(10 - var(--p, 0));
+  transition: transform .48s cubic-bezier(.3,1.15,.4,1);
+}
