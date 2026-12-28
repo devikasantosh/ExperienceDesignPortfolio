@@ -1,34 +1,74 @@
-/* ---------- About page: a stack of letters you can leaf through ---------- */
-:root { --bg: #f8f9ff; --pink: #c677a5; }
+/* ---------- About page: scroll-driven letter stack + scrapbook sections ---------- */
+:root { --bg: #f8f9ff; --pink: #c677a5; --ink: #1e1e1e; }
 * { box-sizing: border-box; margin: 0; }
 body {
   background-color: var(--bg);
-  background-image: linear-gradient(to right, rgba(0,0,0,.4) 0 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(0,0,0,.4) 0 1.5px, transparent 1.5px);
-  background-size: 130px 130px; background-position: 0 0;
-  font-family: "Poppins", system-ui, sans-serif; overflow-x: hidden;
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,.4) 0 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(0,0,0,.4) 0 1.5px, transparent 1.5px);
+  background-size: 130px 130px;
+  background-position: 0 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
 }
 
 /* nav */
 nav {
-  position: fixed; top: 28px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; padding: 0 6px;
-  border-radius: 999px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); box-shadow: 0 2px 12px rgba(0,0,0,.18);
+  position: fixed; top: 28px; left: 50%; transform: translateX(-50%); z-index: 200;
+  display: flex; padding: 0 6px;
+  border-radius: 999px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0,0,0,.18);
 }
 nav a { color: #111; text-decoration: none; font-size: 14px; padding: 11px 17px; position: relative; }
+nav a[aria-current="page"] { font-weight: 700; color: var(--pink); }
 nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; height: 18px; width: 1px; background: rgba(0,0,0,.25); transform: translateY(-50%); }
 nav a:hover { opacity: .6; }
 
-/* the stage that holds the stack */
-.about { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 96px 0 40px; }
-.stage { --cw: min(72vw, 840px, 112vh); position: relative; width: var(--cw); aspect-ratio: 1.42; }
+/* scroll runway: pins the letter stack while vertical scroll flips cards */
+.scroll-runway {
+  position: relative;
+  height: 360vh;
+}
 
-/* chevrons (each hides when there is nothing further that way) */
-.chev { position: absolute; top: 50%; transform: translateY(-50%); z-index: 150; width: 56px; height: 100px; padding: 0; border: 0; background: none; color: var(--pink); cursor: pointer; transition: transform .25s; }
-.chev svg { width: 100%; height: 100%; display: block; }
-.chev path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-#prev { left: 3vw; } #next { right: 3vw; }
-#prev:hover { transform: translateY(-50%) translateX(-5px); } #next:hover { transform: translateY(-50%) translateX(5px); }
-.chev:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; border-radius: 8px; }
-.chev[hidden] { display: none; }
+.about {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 0 24px;
+  overflow: hidden;
+}
+
+.stage { --cw: min(72vw, 840px, 102vh); position: relative; width: var(--cw); aspect-ratio: 1.42; }
+
+/* letter jump pills & scroll cue */
+.letter-tabs {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin-top: 26px; z-index: 120;
+}
+.ltab {
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  padding: 7px 15px; border-radius: 999px;
+  border: 1.5px solid rgba(0,0,0,.18); background: rgba(255,255,255,.88);
+  color: #222; cursor: pointer; transition: transform .2s, background .2s, color .2s;
+}
+.ltab:hover { transform: translateY(-2px); }
+.ltab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+.scroll-cue {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--pink);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+.scroll-cue.hidden { opacity: 0; }
 
 /* a letter */
 .card {
@@ -40,47 +80,341 @@ nav a:hover { opacity: .6; }
   z-index: calc(10 - var(--p, 0));
   transition: transform .55s cubic-bezier(.3,1.15,.4,1);
 }
-/* where each place in the stack sits: 0 = top, then the ones peeking out behind */
 .card[data-slot="0"] { --r: -2deg; }
 .card[data-slot="1"] { --r: -5deg; --x: -4%; --y: 3%; }
 .card[data-slot="2"] { --r: 3.5deg; --x: 4%; --y: -3%; }
 .card[data-slot="3"] { --r: -7deg; --x: -1%; --y: -5%; }
-.card.fly  { --x: -58%; --y: -6%; --r: -14deg; z-index: 100; transition-duration: .35s; transition-timing-function: ease-out; }   /* leaving: slides out ABOVE the pile */
-.card.pull { --x: -58%; --y: -6%; --r: -14deg; z-index: 1;   transition-duration: .35s; transition-timing-function: ease-out; }   /* coming back: slides out from BELOW the pile */
+.card.fly  { --x: -58%; --y: -6%; --r: -14deg; z-index: 100; transition-duration: .35s; transition-timing-function: ease-out; }
+.card.pull { --x: -58%; --y: -6%; --r: -14deg; z-index: 1;   transition-duration: .35s; transition-timing-function: ease-out; }
 
-/* text on the letter: sized with the card, so it always stays on it */
-.card .text { position: absolute; left: 9cqw; top: 50%; transform: translateY(-50%); width: 62cqw; font-weight: 700; line-height: 1.3; }
-.card h2 { font-size: 12.5cqw; line-height: 1.05; font-weight: 700; }
-.card .lead { font-size: 5.2cqw; }
-.card .light {font-weight: 400;}
+/* text on the letter */
+.card .text { position: absolute; left: 8.5cqw; top: 50%; transform: translateY(-50%); width: 61cqw; font-weight: 700; line-height: 1.3; }
+.card h2 { font-size: 12cqw; line-height: 1.03; font-weight: 700; }
+.card .lead { font-size: 5cqw; }
+.card .light { font-weight: 400; font-size: 2.35cqw; line-height: 1.5; }
 .card .edu h3 { font-size: 3.8cqw; margin-bottom: 3cqw; }
-.card .edu p { font-size: 3.4cqw; margin-bottom: 2.6cqw; }
+.card .edu p { font-size: 3.4cqw; margin-bottom: 2.2cqw; }
 .card .edu b { display: block; }
-.card .edu span { display: block; font-weight: 300; font-size: 3.6cqw; }
+.card .edu span { display: block; font-weight: 300; font-size: 3.2cqw; }
 
-/* stamp (dotted white edge, same as the letters on the work pages) */
-.stamp { position: absolute; top: 7cqw; right: 8cqw; width: 15cqw; transform: rotate(-2deg); overflow: visible; }
+.skill-stamps {
+  list-style: none; padding: 0; margin-top: 2.2cqw;
+  display: flex; flex-wrap: wrap; gap: 1cqw;
+}
+.skill-stamps li {
+  font-size: 1.65cqw; font-weight: 600; padding: .6cqw 1.3cqw;
+  background: #fffdf8; color: #222; border-radius: 4px;
+  outline: 2px dashed var(--stamp); outline-offset: -3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+
+/* stamp */
+.stamp { position: absolute; top: 7cqw; right: 8cqw; width: 14.5cqw; transform: rotate(-2deg); overflow: visible; }
 .stamp rect { fill: var(--stamp); stroke: #fff; stroke-width: 5.5; stroke-dasharray: 4.4 4.4; }
 .stamp path { fill: none; stroke: rgba(255,255,255,.88); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* polaroids: swap the photo in the <img>, change the caption, or add / remove polaroids */
+/* polaroids inside letters */
 .polaroid {
-  position: absolute; right: var(--x); bottom: var(--y); width: 22cqw; margin: 0;
-  padding: 1.6cqw 1.6cqw 0; background: #ebebea; border-radius: 1.4cqw; color: #111;
+  position: absolute; right: var(--x); bottom: var(--y); width: 21cqw; margin: 0;
+  padding: 1.5cqw 1.5cqw 0; background: #fffdf8; border-radius: 1.4cqw; color: #111;
   box-shadow: 0 4px 12px rgba(0,0,0,.25); transform: rotate(var(--r));
 }
-.polaroid .photo { aspect-ratio: 4 / 5; border: 1px solid #333; border-radius: 1.4cqw; background: #ececec; overflow: hidden; }
+.polaroid .photo { aspect-ratio: 4 / 5; border: 1px solid #333; border-radius: 1.2cqw; background: #ececec; overflow: hidden; }
 .polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.polaroid img[src=""] { display: none; }
-.polaroid figcaption { text-align: center; font-size: 2cqw; font-weight: 400; padding: 1cqw 0 1.4cqw; }
+.polaroid figcaption { text-align: center; font-size: 1.9cqw; font-weight: 400; padding: 1cqw 0 1.3cqw; }
 
-.page-end { height: 40px; }
-
-@media (max-width: 700px) {
-  .stage { --cw: 90vw; }
-  .chev { top: auto; bottom: 6px; width: 40px; height: 72px; transform: none; }
-  #prev { left: 22vw; } #next { right: 22vw; }
-  #prev:hover, #next:hover { transform: none; }
-  .about { padding-bottom: 110px; }
+/* ---------- Scrapbook sections below the letter stack ---------- */
+.scrapbook-wrap {
+  max-width: 1080px; margin: 28px auto 0; padding: 20px 24px 40px;
+  display: flex; flex-direction: column; gap: 92px;
 }
-@media (prefers-reduced-motion: reduce) { .card, .chev { transition: none; } }
+
+/* Individual Design Philosophy Stationery Card */
+/* Individual Design Philosophy Postcard */
+.philosophy-postcard {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto 48px;
+  background: #ddb9f7;
+  color: #7c44a6;
+  border-radius: 34px;
+  padding: 52px 58px 56px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+  transform: rotate(3.2deg);
+}
+
+.phil-headline {
+  font-size: clamp(28px, 4.2vw, 48px);
+  line-height: 1.12;
+  font-weight: 700;
+  max-width: 16ch;
+  margin-bottom: 30px;
+}
+
+.phil-stamp {
+  position: absolute;
+  top: 44px;
+  right: 52px;
+  width: clamp(68px, 9vw, 96px);
+  transform: rotate(2deg);
+  overflow: visible;
+}
+.phil-stamp rect {
+  fill: #b98be6;
+  stroke: #f1f1f1;
+  stroke-width: 5;
+  stroke-dasharray: 4.5 4.5;
+}
+.phil-stamp path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.phil-lower {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Overlapping Polaroids */
+.phil-polaroids {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-left: -92px;
+  margin-bottom: -94px;
+}
+
+.pol-1 {
+  transform: rotate(-3.5deg);
+  z-index: 1;
+}
+
+.pol-2 {
+  transform: rotate(14deg) translate(12px, 118px);
+  z-index: 2;
+}
+
+.phil-pol {
+  width: 224px;
+  margin: 0;
+  padding: 16px 16px 22px;
+  background: #f5f5f5;
+  color: #2b2b2b;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.phil-pol .photo {
+  aspect-ratio: 1 / 1;
+  background: #dadada;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.phil-pol img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.phil-pol figcaption {
+  font-family: "Space Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+
+
+.phil-pol:hover {
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.26);
+  z-index: 5;
+}
+
+/* Handwritten notes on full-width envelope address lines */
+.phil-notes {
+  --lh: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--lh) * 0.5);
+  margin-top: 10px;
+  transform: rotate(2deg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--lh) - 1.5px),
+    rgba(108, 56, 148, 0.48) calc(var(--lh) - 1.5px),
+    rgba(108, 56, 148, 0.48) var(--lh)
+  );
+  background-position: 0 -4px;
+}
+
+.phil-notes p {
+  font-family: "Cedarville Cursive", cursive;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: var(--lh);
+  color: #706E71;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .philosophy-postcard {
+    padding: 40px 28px 44px;
+    margin-bottom: 20px;
+    transform: rotate(1deg);
+  }
+  .phil-stamp {
+    top: 28px;
+    right: 28px;
+  }
+  .phil-lower {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .phil-polaroids {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-left: -92px;
+  margin-bottom: -94px;
+}
+
+.pol-1 {
+  transform: rotate(-3.5deg);
+  z-index: 1;
+}
+
+.pol-2 {
+  transform: rotate(14deg) translate(-12px, 118px);
+  z-index: 2;
+}
+  .phil-pol {
+    width: 190px;
+    padding: 13px 13px 18px;
+  }
+  .phil-pol figcaption {
+    font-size: 14px;
+  }
+
+  .phil-notes {
+    transform: none;
+  }
+}
+/* Section Headers */
+.sb-head { text-align: center; margin-bottom: 34px; }
+.sb-kicker {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--pink); background: rgba(255,255,255,.92);
+  padding: 5px 14px; border-radius: 999px; margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.sb-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: var(--ink); }
+
+/* 3 Archetype Cards */
+.archetype-trio {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+}
+.archetype-card {
+  background: var(--card-bg); color: var(--card-ink);
+  border-radius: 20px; padding: 16px 16px 24px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.15);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: flex; flex-direction: column;
+}
+.archetype-card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 0 16px 32px rgba(0,0,0,.2); }
+.archetype-art {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
+  border: 2px solid #fffdf8; margin-bottom: 16px; background: rgba(255,255,255,.5);
+}
+.archetype-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.roman-badge {
+  position: absolute; top: 10px; left: 10px;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fffdf8; color: var(--card-ink);
+  font-weight: 700; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.archetype-body { padding: 0 6px; }
+.archetype-body h3 { font-size: 22px; font-weight: 700; margin-bottom: 3px; }
+.archetype-body .role-sub { font-size: 13px; font-weight: 600; opacity: .85; margin-bottom: 12px; }
+.archetype-body p:last-child { font-size: 14px; line-height: 1.58; font-weight: 400; }
+
+/* Mindmap Paper Frame */
+.mindmap-paper-frame {
+  background: rgba(255, 253, 248, 0.92);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.14);
+  border: 1.5px solid rgba(0,0,0,.1);
+  overflow: hidden;
+}
+
+/* Corkboard Polaroids: Other Ventures & Life Outside Design */
+.polaroid-board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+}
+.board-polaroid {
+  position: relative; margin: 0;
+  padding: 14px 14px 18px; background: #fffdf8; color: var(--ink);
+  border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.16);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.board-polaroid:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 0 14px 28px rgba(0,0,0,.22); z-index: 5; }
+.board-polaroid .photo {
+  aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden;
+  border: 1px solid rgba(0,0,0,.15); background: #ececec;
+}
+.board-polaroid img,
+.board-polaroid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.board-polaroid figcaption { padding-top: 12px; }
+.board-polaroid figcaption strong { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.board-polaroid figcaption span { display: block; font-size: 13.5px; line-height: 1.5; color: #444; }
+
+.award-seal {
+  position: absolute; top: -10px; right: -8px; z-index: 3;
+  background: var(--pink); color: #fff; font-size: 11px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.22); transform: rotate(6deg);
+}
+
+.page-end { height: 48px; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .philosophy-card { grid-template-columns: 1fr; padding: 36px 28px; transform: none; }
+  .phil-stamp { width: 56px; top: 20px; right: 20px; }
+  .phil-polaroids { padding-top: 12px; }
+  .archetype-trio, .polaroid-board { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .scroll-runway { height: 320vh; }
+  .stage { --cw: 90vw; }
+  .about { padding: 88px 0 20px; }
+  .chev { top: auto; bottom: 72px; width: 40px; height: 60px; transform: none; }
+  #prev { left: 22vw; }
+  #next { right: 22vw; }
+  #prev:hover, #next:hover { transform: none; }
+  .letter-tabs { margin-top: 56px; gap: 7px; }
+  .ltab { font-size: 12px; padding: 6px 11px; }
+}
+@media (max-width: 600px) {
+  .archetype-trio, .polaroid-board { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .archetype-card, .board-polaroid { transform: none; }
+  .phil-pol { width: 135px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .chev, .archetype-card, .board-polaroid { transition: none; }
+}

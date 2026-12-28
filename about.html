@@ -8,8 +8,10 @@
   <link rel="icon" type="image/x-icon" href="Assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="about.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="about-4.css">
+  <link rel="stylesheet" href="mindmap.css">
   <link rel="stylesheet" href="footer.css">
 </head>
 
@@ -18,108 +20,337 @@
   <nav>
     <a href="index.html#projects">Work</a>
     <a href="playground.html">Playground</a>
-    <a href="about.html">About</a>
-    <!-- replace the address below with your resume link; it opens in a new tab -->
-    <a href="https://drive.google.com/file/d/1QRKvG-zu4ycWKcvo7mhM4kWAsRjl0ISk/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="https://drive.google.com/file/d/YOUR-RESUME-ID/view" target="_blank" rel="noopener noreferrer">Resume</a>
   </nav>
 
-  <main class="about">
-    <button class="chev" id="prev" aria-label="Previous letter" hidden><svg viewBox="0 0 56 100" aria-hidden="true">
-        <path d="M44 8L10 50L44 92" />
-      </svg></button>
+  <!-- ================= PART 1: SCROLL-DRIVEN LETTER STACK (4 CARDS) ================= -->
+  <div class="scroll-runway" id="letterRunway">
+    <main class="about">
+      <div class="stage" id="stage" role="region" aria-roledescription="carousel"
+        aria-label="About me, a stack of letters">
 
-    <div class="stage" id="stage" role="region" aria-roledescription="carousel"
-      aria-label="About me, a stack of letters">
-      <!-- ===== LETTER 1 ===== -->
-      <article class="card" style="--c:#f8b9de; --ink:#c677a5; --stamp:#c677a5; --swirl:#f6f5b0">
-        <div class="text">
-          <h2>i’m<br>devika<br>santosh</h2>
-        </div>
-        <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
+        <!-- ===== LETTER 1: I'M DEVIKA SANTOSH ===== -->
+        <article class="card" style="--c:#f8b9de; --ink:#8f3269; --stamp:#c677a5;">
+          <div class="text">
+            <h2>i’m<br>devika<br>santosh</h2>
+            <ul class="skill-stamps" aria-label="Core disciplines">
+              <li>Experience Design</li>
+              <li>Creative Technology</li>
+              <li>Interactive Media</li>
+            </ul>
+          </div>
+          <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
+            <rect x="6" y="6" width="68" height="80" rx="5" />
+            <path
+              d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
+          </svg>
+          <figure class="polaroid" style="--r:9deg; --x:2cqw; --y:3cqw">
+            <div class="photo"><img src="Assets/DevikaFinal-768x768 (1).png" alt="Devika Santosh portrait"></div>
+            <figcaption>hello!</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:-7deg; --x:9cqw; --y:1cqw">
+            <div class="photo"><img src="Assets/DevikaSantosh_LinkedInPhoto.png" alt="Devika Santosh"></div>
+            <figcaption>pittsburgh, pa</figcaption>
+          </figure>
+        </article>
+
+        <!-- ===== LETTER 2: TAGLINE ===== -->
+        <article class="card" style="--c:#dff7c4; --ink:#4d2d73; --stamp:#c397e5;">
+          <div class="text">
+            <p class="lead">i’m an Experience Designer &amp; Creative Technologist creating interactive experiences where
+              storytelling, technology, and play meet.</p>
+          </div>
+          <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
+            <rect x="6" y="6" width="68" height="80" rx="5" />
+            <path
+              d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
+          </svg>
+          <figure class="polaroid" style="--r:8deg; --x:4cqw; --y:4cqw">
+            <div class="photo"><img src="Assets/lego-devika.jpeg" alt="Devika prototyping with LEGO"></div>
+            <figcaption>prototyping &amp; play</figcaption>
+          </figure>
+        </article>
+
+        <!-- ===== LETTER 3: EXPERIENCE ===== -->
+        <article class="card" style="--c:#b8f5ef; --ink:#184f4a; --stamp:#5fd6cc;">
+          <div class="text edu" style="width:62cqw">
+            <h3>my experience</h3>
+            <p>
+              <b>bosch und siemens hausgeräte</b>
+              <b>AR/VR &amp; UX Intern</b>
+              <span>Summer 2023</span>
+            </p>
+            <p class="light" style="margin-top:1.5cqw">Collaborated with industrial design and UX research teams to
+              visualize product design concepts (Color-Material-Finish, Lighting &amp; Rendering, and Consumer Pain
+              Points) for household appliances using AR and VR.</p>
+          </div>
+          <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
+            <rect x="6" y="6" width="68" height="80" rx="5" />
+            <path
+              d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
+          </svg>
+          <figure class="polaroid" style="--r:-4deg; --x:4cqw; --y:4cqw">
+            <div class="photo"><img src="Assets/bosch.jpeg" alt="Bosch und Siemens Hausgeräte internship"></div>
+            <figcaption>bsh · ar/vr</figcaption>
+          </figure>
+        </article>
+
+        <!-- ===== LETTER 4: EDUCATION ===== -->
+        <article class="card" style="--c:#f6f5b0; --ink:#1d6b64; --stamp:#6ee0d5;">
+          <div class="text edu" style="width:64cqw">
+            <h3>my education</h3>
+            <p><b>carnegie mellon university</b><b>master of entertainment technology</b><span>2024–26</span></p>
+            <p><b>vellore institute of technology</b><b>B.Tech Computer Science &amp; Engineering · AI &amp;
+                ML</b><span>2020–24</span></p>
+          </div>
+          <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
+            <rect x="6" y="6" width="68" height="80" rx="5" />
+            <path
+              d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
+          </svg>
+          <figure class="polaroid" style="--r:-3deg; --x:4cqw; --y:5cqw">
+            <div class="photo"><img src="Assets/gradphoto.jpg" alt="Graduation photo"></div>
+            <figcaption>cmu etc</figcaption>
+          </figure>
+        </article>
+
+      </div>
+
+      <div class="letter-tabs" role="tablist" aria-label="Jump to letter">
+        <button class="ltab active" data-idx="0">01 · hello</button>
+        <button class="ltab" data-idx="1">02 · intro</button>
+        <button class="ltab" data-idx="2">03 · experience</button>
+        <button class="ltab" data-idx="3">04 · education</button>
+      </div>
+      <p class="scroll-cue" id="scrollCue">scroll to flip through letters ↓</p>
+    </main>
+  </div>
+
+  <!-- ================= PART 2: DESIGN PHILOSOPHY ENVELOPE & SCRAPBOOK ================= -->
+  <div class="scrapbook-wrap">
+
+    <!-- INDIVIDUAL DESIGN PHILOSOPHY POSTCARD -->
+    <section class="sb-section" aria-labelledby="philosophy-heading">
+      <article class="philosophy-postcard">
+        <h2 id="philosophy-heading" class="phil-headline">
+          I look for the interaction<br>in everything.
+        </h2>
+
+        <svg class="phil-stamp" viewBox="0 0 80 92" aria-hidden="true">
           <rect x="6" y="6" width="68" height="80" rx="5" />
           <path
             d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
         </svg>
-        <!-- polaroids: put your photo path in src, e.g. src="images/me.jpg". The first one listed sits behind. -->
-        <figure class="polaroid" style="--r:9deg; --x:2cqw; --y:3cqw">
-          <div class="photo"><img src="Assets/DevikaFinal-768x768 (1).png" alt=""></div>
-          <figcaption>hello!</figcaption>
-        </figure>
-        <figure class="polaroid" style="--r:-7deg; --x:9cqw; --y:1cqw">
-          <div class="photo"><img src="Assets/DevikaSantosh_LinkedInPhoto.png" alt=""></div>
-          <figcaption>hello!</figcaption>
-        </figure>
-      </article>
 
-      <!-- ===== LETTER 2 ===== -->
-      <article class="card" style="--c:#dff7c4; --ink:#b98be6; --stamp:#c397e5; --swirl:#e8f7a8">
-        <div class="text">
-          <p class="lead">i’m an Experience Designer &amp; Creative Technologist creating interactive experiences where
-            storytelling, technology, and play meet.</p>
+        <div class="phil-lower">
+          <!-- Two overlapping Polaroid frames with typewriter captions -->
+          <div class="phil-polaroids">
+            <figure class="phil-pol pol-1">
+              <div class="photo">
+                <img src="Assets/hartley1.jpg" alt="Little Owl interactive exhibit" loading="lazy">
+              </div>
+              <figcaption>Not everything needs to be interactive.</figcaption>
+            </figure>
+
+            <figure class="phil-pol pol-2">
+              <div class="photo">
+                <img src="Assets/encore-cover.png" alt="Encore pre-show theatrical experience" loading="lazy">
+              </div>
+              <figcaption>But more things could be.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Handwritten notes on full-width envelope address lines -->
+          <div class="phil-notes">
+            <p>A museum exhibit that invites you to touch, listen, and explore instead of simply read.</p>
+            <p>A tiny game tucked into an app you opened just to order dinner.</p>
+            <p>A theatrical experience that begins before the curtain rises.</p>
+          </div>
         </div>
-        <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
-          <rect x="6" y="6" width="68" height="80" rx="5" />
-          <path
-            d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
-        </svg>
-        <figure class="polaroid" style="--r:8deg; --x:4cqw; --y:4cqw">
-          <div class="photo"><img src="Assets/lego-devika.jpeg" alt=""></div>
-          <figcaption>hello!</figcaption>
-        </figure>
       </article>
+    </section>
 
-      <!-- ===== LETTER 3: education ===== -->
-      <article class="card" style="--c:#f6f5b0; --ink:#5fd6cc; --stamp:#6ee0d5; --swirl:#f2f2a8">
-        <div class="text edu" style="width:64cqw">
-          <h3>my education</h3>
-          <p><b>carnegie mellon university</b><b>master of entertainment technology</b><span>2024–26</span></p>
-          <p><b>vellore institute of technology</b><b>B.Tech Computer Science &amp; Engineering · AI &amp;
-              ML</b><span>2020–24</span></p>
+    <!-- WHO I AM AS A DESIGNER -->
+    <section class="sb-section" aria-labelledby="who-heading">
+      <header class="sb-head">
+        <span class="sb-kicker">field notes</span>
+        <h2 id="who-heading">who i am as a designer</h2>
+      </header>
+
+      <div class="archetype-trio">
+        <article class="archetype-card" style="--card-bg:#f8b9de; --card-ink:#6b1f4d; --tilt:-2deg;">
+          <div class="archetype-art">
+            <img src="Assets/card-1.jpg" alt="The Catalyst illustration" loading="lazy">
+            <span class="roman-badge">I</span>
+          </div>
+          <div class="archetype-body">
+            <h3>the catalyst</h3>
+            <p class="role-sub">The person who sees interaction opportunities</p>
+            <p>I see possibilities for participation in places others might overlook. I’m drawn to turning passive
+              experiences into invitations to explore, play, and discover.</p>
+          </div>
+        </article>
+
+        <article class="archetype-card" style="--card-bg:#f6f5b0; --card-ink:#1e5c56; --tilt:1.5deg;">
+          <div class="archetype-art">
+            <img src="Assets/card-2.jpg" alt="The Maker illustration" loading="lazy">
+            <span class="roman-badge">II</span>
+          </div>
+          <div class="archetype-body">
+            <h3>the maker</h3>
+            <p class="role-sub">The visually creative, technically curious designer</p>
+            <p>I move between visual storytelling, concept development, prototyping, and creative programming. I love
+              giving an idea a look, a form, and a way to come alive.</p>
+          </div>
+        </article>
+
+        <article class="archetype-card" style="--card-bg:#b8f5ef; --card-ink:#184f4a; --tilt:-1.5deg;">
+          <div class="archetype-art">
+            <img src="Assets/card-5.jpg" alt="The Empath illustration" loading="lazy">
+            <span class="roman-badge">III</span>
+          </div>
+          <div class="archetype-body">
+            <h3>the empath</h3>
+            <p class="role-sub">The audience advocate</p>
+            <p>I’m always thinking about the person on the other side of the experience. How will they interpret it?
+              What might confuse them? What would make them feel included, curious, or delighted?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- THE SPACES I LIKE TO WORK WITH -->
+    <section class="sb-section" aria-labelledby="spaces-heading">
+      <header class="sb-head">
+        <span class="sb-kicker">interactive map · drag nodes</span>
+        <h2 id="spaces-heading">the spaces i like to work with</h2>
+      </header>
+
+      <div class="mindmap-paper-frame">
+        <div class="mindmap-widget" id="skills-mindmap" aria-label="Skills Mind Map">
+          <div class="mindmap-canvas">
+            <svg class="mindmap-connections"></svg>
+          </div>
         </div>
-        <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
-          <rect x="6" y="6" width="68" height="80" rx="5" />
-          <path
-            d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
-        </svg>
-        <figure class="polaroid" style="--r:-3deg; --x:4cqw; --y:5cqw">
-          <div class="photo"><img src="Assets/gradphoto.jpg" alt=""></div>
-          <figcaption>hello!</figcaption>
-        </figure>
-      </article>
+      </div>
+    </section>
 
-      <!-- ===== LETTER 4 ===== -->
-      <article class="card" style="--c:#ddb9f7; --ink:#b98be6; --stamp:#b98be6; --swirl:#dcc2f5">
-        <div class="text">
-          <p class="lead" style="font-size:5.6cqw">I look for the interaction in everything.</p>
-          <p>Not everything needs to be interactive. But more things could be.</p>
-          <p class="light">A museum exhibit that invites you to touch, listen, and explore instead of simply read.<br>
-            A tiny game tucked into an app you opened just to order dinner.<br>
-            A theatrical experience that begins before the curtain rises.</p>
-        </div>
-        <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
-          <rect x="6" y="6" width="68" height="80" rx="5" />
-          <path
-            d="M40.8 46.0L41.1 46.3L41.3 46.7L41.4 47.3L41.2 47.9L40.8 48.4L40.2 48.9L39.4 49.2L38.5 49.3L37.5 49.1L36.6 48.6L35.7 47.8L35.1 46.7L34.7 45.4L34.7 44.0L35.0 42.5L35.8 41.2L37.0 40.0L38.5 39.1L40.3 38.6L42.2 38.5L44.2 39.0L46.0 40.0L47.6 41.5L48.8 43.4L49.5 45.7L49.7 48.1L49.2 50.6L48.0 53.0L46.2 55.0L43.9 56.6L41.2 57.6L38.3 57.9L35.2 57.4L32.4 56.1L29.8 54.2L27.8 51.5L26.5 48.4L25.9 44.9L26.3 41.4L27.6 37.9L29.7 34.9L32.6 32.4L36.1 30.6L40.1 29.8L44.2 30.0L48.2 31.2L51.8 33.4L54.9 36.6L57.1 40.4L58.3 44.8L58.3 49.4L57.2 54.0" />
-        </svg>
-        <figure class="polaroid" style="--r:8deg; --x:3cqw; --y:3cqw">
-          <div class="photo"><img src="Assets/LittleOwl/owl-cover.png" alt=""></div>
-          <figcaption>hello!</figcaption>
-        </figure>
-        <figure class="polaroid" style="--r:-6deg; --x:9cqw; --y:1cqw">
-          <div class="photo"><img src="Assets/encore-cover.png" alt=""></div>
-          <figcaption>hello!</figcaption>
-        </figure>
-      </article>
-    </div>
+    <!-- OTHER VENTURES -->
+    <section class="sb-section" aria-labelledby="ventures-heading">
+      <header class="sb-head">
+        <span class="sb-kicker">builds, jams &amp; expos</span>
+        <h2 id="ventures-heading">other ventures</h2>
+      </header>
 
-    <button class="chev" id="next" aria-label="Next letter"><svg viewBox="0 0 56 100" aria-hidden="true">
-        <path d="M12 8L46 50L12 92" />
-      </svg></button>
-  </main>
+      <div class="polaroid-board">
+        <figure class="board-polaroid" style="--tilt:-2.2deg;">
+          <div class="photo"><img src="Assets/about/lightbox.jpeg" alt="Lightbox 2025" loading="lazy"></div>
+          <figcaption>
+            <strong>lightbox 2025</strong>
+            <span>Exploring visual storytelling, concept art, and entertainment design.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:1.8deg;">
+          <span class="award-seal">commendation</span>
+          <div class="photo"><img src="Assets/about/universal.jpeg" alt="Thrill Design Competition" loading="lazy"></div>
+          <figcaption>
+            <strong>thrill design competition</strong>
+            <span>Toronto Metropolitan University’s competition with our CMU Theme Park Engineering Group team — won
+              commendations for artistic illustration and technical communication in attraction design.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:-1.4deg;">
+          <span class="award-seal">1st place ★</span>
+          <div class="photo"><img src="Assets/about/hadesbooth.jpeg" alt="CMU Spring Carnival Booth" loading="lazy"></div>
+          <figcaption>
+            <strong>cmu spring carnival booth</strong>
+            <span>Built with the Theme Park Engineering Group on the Game Design and Animatronics teams — our booth
+              won first place!</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:2.4deg;">
+          <div class="photo"><img src="Assets/about/ironman2.jpeg" alt="Interactive public space" loading="lazy"></div>
+          <figcaption>
+            <strong>spaces as objects of attention</strong>
+            <span>I enjoy making existing spaces objects of attention, and watching people react.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:-2deg;">
+          <span class="award-seal">best narrative</span>
+          <div class="photo"><img src="Assets/about/ggj.jpeg" alt="Pittsburgh Global Game Jam" loading="lazy"></div>
+          <figcaption>
+            <strong>pittsburgh global game jam</strong>
+            <span>Best theming and narrative winners! Check out <em>Mask of the Red Death</em> on my Work page.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:1.5deg;">
+          <div class="photo"><img src="Assets/about/iaapa.jpeg" alt="IAAPA Expo 2025" loading="lazy"></div>
+          <figcaption>
+            <strong>iaapa expo 2025</strong>
+            <span>Themed entertainment industry expo showcasing rides, show systems, and interactive attractions.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:-1.6deg;">
+          <div class="photo">
+            <video autoplay muted loop playsinline aria-label="Animatronic flowers in motion">
+              <source src="Assets/about/flower.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <strong>animatronic flowers</strong>
+            <span>Kinetic animatronic flowers built for our CMU Spring Carnival booth.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LIFE OUTSIDE DESIGN -->
+    <section class="sb-section" aria-labelledby="life-heading">
+      <header class="sb-head">
+        <span class="sb-kicker">off the clock</span>
+        <h2 id="life-heading">life outside design</h2>
+      </header>
+
+      <div class="polaroid-board">
+        <figure class="board-polaroid" style="--tilt:-2deg;">
+          <div class="photo"><img src="Assets/about/ballet.jpeg" alt="Ballet dancing" loading="lazy"></div>
+          <figcaption>
+            <strong>ballet</strong>
+            <span>I’ve been dancing ballet since I was a kid.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:1.6deg;">
+          <div class="photo"><img src="Assets/about/theatre.jpeg" alt="Pittsburgh Cultural District theatre" loading="lazy"></div>
+          <figcaption>
+            <strong>live theatre</strong>
+            <span>I am always fascinated by and love theatre productions, and you can always find me around
+              Pittsburgh’s Cultural District.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="board-polaroid" style="--tilt:-1.8deg;">
+          <div class="photo"><img src="Assets/about/baking.jpeg" alt="Baking and cake decorating" loading="lazy"></div>
+          <figcaption>
+            <strong>baking &amp; cake decorating</strong>
+            <span>Baking and cake decorating have been a long-loved hobby of mine.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </div>
 
   <div class="page-end"></div>
 
-  <!-- ============ COPY FROM HERE (footer markup) ============ -->
+  <!-- ============ SHARED MAILBOX FOOTER ============ -->
   <footer class="footer" id="footer">
     <h2>devika santosh <small>2026</small></h2>
     <p class="made">made with <span role="img" aria-label="love letter">💌</span></p>
@@ -173,19 +404,14 @@
 
     <button class="mailbox" id="mailbox" aria-label="Open the mailbox">
       <svg viewBox="0 0 100 170" aria-hidden="true">
-        <!-- base -->
         <path d="M10 154v6a30 8 0 0 0 60 0v-6z" fill="#d77bb3" />
         <ellipse cx="40" cy="154" rx="30" ry="8" fill="#f4b6dc" stroke="#d77bb3" />
-        <!-- post -->
         <rect x="35.5" y="54" width="9" height="100" fill="#d9c2f5" stroke="#b79cf0" />
-        <!-- finial -->
         <rect x="39" y="16" width="2" height="10" fill="#b79cf0" />
         <circle cx="40" cy="14" r="4.5" fill="#b03a7f" />
-        <!-- body, inside of the door, door -->
         <path d="M22 56V40Q22 22 40 22H80V56Z" fill="#f9b9de" stroke="#ee94c6" />
         <rect x="80" y="22" width="17" height="34" rx="3" fill="#5c1d44" />
         <rect class="door" x="80" y="22" width="17" height="34" rx="3" fill="#c0508f" />
-        <!-- flag -->
         <g class="flag">
           <rect x="56.5" y="2" width="3" height="20" fill="#d9c2f5" stroke="#b79cf0" stroke-width=".6" />
           <rect x="59.5" y="3" width="12" height="8" fill="#f9b9de" stroke="#ee94c6" />
@@ -194,16 +420,17 @@
     </button>
   </footer>
 
+  <!-- Interactive mindmap widget script -->
+  <script src="mindmap.js"></script>
+
+  <!-- Mailbox & Contact Form script -->
   <script>
     (() => {
-      /* ===== Mailbox + letters =====
-         - click the mailbox: the door opens, the flag goes up and a letter flies out onto the ground
-         - drag any letter into the mailbox to post it; drop one anywhere else and it falls back to the ground */
       const footer = document.getElementById('footer');
       const box = document.getElementById('mailbox');
       const hint = document.getElementById('hint');
-      const GROUND = 30, LW = 46, LH = 33, MAX_LETTERS = 9;                 // ground line height, letter size, most letters allowed
-      const COLORS = ['#c677a5', '#ddb9f7', '#b8f5ef', '#f6f5b0', '#dff7c4'];  // same pastels as the envelopes
+      const GROUND = 30, LW = 46, LH = 33, MAX_LETTERS = 9;
+      const COLORS = ['#c677a5', '#ddb9f7', '#b8f5ef', '#f6f5b0', '#dff7c4'];
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let inside = 0, tick = 0, doorTimer;
 
@@ -213,7 +440,7 @@
     <path d="${spiral(44.5, 12.5, .28, 2.3)}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1" stroke-linecap="round"/>
     <path d="M6 25h24M6 30h17M6 35h21" stroke="#222" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>`;
       const rand = (a, b) => a + Math.random() * (b - a);
-      const groundY = () => footer.clientHeight - GROUND - LH + rand(-4, 6);   // top edge of a letter lying on the ground
+      const groundY = () => footer.clientHeight - GROUND - LH + rand(-4, 6);
       const doorPos = () => ({x: box.offsetLeft + box.offsetWidth * .86, y: box.offsetTop + box.offsetHeight * .24});
 
       function addLetter(x, y) {
@@ -224,7 +451,7 @@
         el.addEventListener('pointerdown', e => startDrag(e, el));
         footer.appendChild(el);
         const all = footer.querySelectorAll('.letter');
-        if (all.length > MAX_LETTERS) all[0].remove();                         // keep the yard tidy
+        if (all.length > MAX_LETTERS) all[0].remove();
         return el;
       }
 
@@ -234,7 +461,6 @@
         doorTimer = setTimeout(() => {box.classList.remove('open'); if (!inside) box.classList.remove('up');}, ms);
       }
 
-      /* click: a letter flies out in an arc */
       box.addEventListener('click', () => {
         hint.classList.add('gone');
         openDoor();
@@ -251,7 +477,6 @@
         ], {duration: 750, easing: 'cubic-bezier(.3,.6,.4,1)'});
       });
 
-      /* drag a letter; drop it on the mailbox to post it */
       function startDrag(e, el) {
         e.preventDefault(); hint.classList.add('gone');
         el.setPointerCapture(e.pointerId);
@@ -283,23 +508,20 @@
         ], {duration: 450, easing: 'ease-in', fill: 'forwards'}).onfinish = () => el.remove();
       }
 
-      /* ===== Contact form on the postcard =====
-         FORM_ENDPOINT: paste the URL from a form service (Formspree, Web3Forms, Basin, Netlify Forms...) and messages arrive in your inbox.
-         Leave it empty and "send" opens the visitor's email app with the note filled in, addressed to MAIL_TO. */
       const FORM_ENDPOINT = '';
       const MAIL_TO = 'devikasantosh@gmail.com';
       const form = document.getElementById('pcForm'), statusEl = document.getElementById('pcStatus');
       const sendBtn = form.querySelector('.pc-send');
       const say = (txt, cls = '', ms = 0) => {statusEl.textContent = txt; statusEl.className = 'pc-hi ' + cls; if (ms) setTimeout(() => say('say hello!'), ms);};
 
-      function mailAway() {                                    // the sent letter flies into the mailbox
+      function mailAway() {
         const f = footer.getBoundingClientRect(), b = sendBtn.getBoundingClientRect();
         post(addLetter(b.left - f.left, b.top - f.top - 8));
       }
       form.addEventListener('submit', async e => {
         e.preventDefault();
         const fd = new FormData(form);
-        if (fd.get('website')) return say('sent! thank you ♡', 'ok', 4000);          // spam trap filled in: pretend it worked
+        if (fd.get('website')) return say('sent! thank you ♡', 'ok', 4000);
         sendBtn.disabled = true; say('sending…');
         try {
           if (FORM_ENDPOINT) {
@@ -315,54 +537,94 @@
         sendBtn.disabled = false;
       });
 
-      /* start with a few letters lying by the post; keep them on the ground if the window changes */
       const seed = () => {const x0 = box.offsetLeft + box.offsetWidth + 6;[0, 1, 2].forEach(i => addLetter(x0 + i * 38 + rand(0, 10), groundY()));};
       document.fonts.ready.then(seed);
       addEventListener('resize', () => footer.querySelectorAll('.letter').forEach(l => {l.style.top = groundY() + 'px';}));
     })();
   </script>
 
+  <!-- Scroll-Driven Letter Stack + Tab/Chevron Sync script -->
+  <!-- Scroll-Driven Letter Stack + Tab Sync script -->
   <script>
     (() => {
-      /* ===== Leafing through the letters =====
-         next  : the top letter slides off and goes to the back of the stack
-         prev  : the letter at the bottom slides out from under the pile, then comes in on top
-         The arrows hide at either end, like your mockup. Arrow keys and swiping work too. */
+      const runway = document.getElementById('letterRunway');
       const cards = [...document.querySelectorAll('.card')];
+      const tabs = [...document.querySelectorAll('.ltab')];
+      const cue = document.getElementById('scrollCue');
       const n = cards.length;
-      const prev = document.getElementById('prev'), next = document.getElementById('next');
-      let cur = 0, busy = false;
+      let cur = 0;
+      let animTimer;
 
       const place = (c, k) => {
-        const p = (k - cur + n) % n;                       // 0 = top of the stack, n-1 = very back
+        const p = (k - cur + n) % n;
         c.style.setProperty('--p', p);
         c.dataset.slot = Math.min(p, 3);
-        c.inert = p !== 0;                                 // only the top letter can be focused / read
+        c.inert = p !== 0;
         c.setAttribute('aria-hidden', p !== 0);
       };
-      const sync = () => {prev.hidden = cur === 0; next.hidden = cur === n - 1;};
 
-      function go(dir) {
-        if (busy || (dir > 0 && cur === n - 1) || (dir < 0 && cur === 0)) return;
-        busy = true;
-        const mover = dir > 0 ? cards[cur] : cards[(cur - 1 + n) % n];   // top letter, or the one at the back
-        mover.classList.add(dir > 0 ? 'fly' : 'pull');                    // next: slides out over the pile.  prev: slides out from under it
-        cur += dir;
-        cards.forEach((c, k) => {if (c !== mover) place(c, k);});        // everyone else shifts
+      const sync = () => {
+        tabs.forEach((t, i) => t.classList.toggle('active', i === cur));
+        if (cue) cue.classList.toggle('hidden', cur === n - 1);
+      };
+
+      function showCard(target) {
+        target = Math.max(0, Math.min(n - 1, target));
+        if (target === cur) return;
+
+        const dir = target > cur ? 1 : -1;
+        const mover = dir > 0 ? cards[cur] : cards[target];
+
+        cards.forEach(c => c.classList.remove('fly', 'pull'));
+        clearTimeout(animTimer);
+
+        mover.classList.add(dir > 0 ? 'fly' : 'pull');
+        cur = target;
+        cards.forEach((c, k) => { if (c !== mover) place(c, k); });
         sync();
-        setTimeout(() => {place(mover, cards.indexOf(mover)); mover.classList.remove('fly', 'pull'); busy = false;}, 340);
+
+        animTimer = setTimeout(() => {
+          place(mover, cards.indexOf(mover));
+          mover.classList.remove('fly', 'pull');
+        }, 340);
+      }
+
+      function scrollToCard(idx) {
+        idx = Math.max(0, Math.min(n - 1, idx));
+        const rect = runway.getBoundingClientRect();
+        const runwayTop = window.scrollY + rect.top;
+        const scrollable = runway.offsetHeight - window.innerHeight;
+        const targetY = runwayTop + (n > 1 ? (idx / (n - 1)) * scrollable : 0);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const rect = runway.getBoundingClientRect();
+          const scrollable = runway.offsetHeight - window.innerHeight;
+          if (scrollable > 0) {
+            const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+            const targetIdx = Math.min(n - 1, Math.round(progress * (n - 1)));
+            showCard(targetIdx);
+          }
+          ticking = false;
+        });
       }
 
       cards.forEach(place);
       sync();
-      next.addEventListener('click', () => go(1));
-      prev.addEventListener('click', () => go(-1));
-      addEventListener('keydown', e => {if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);});
 
-      let sx = null;                                                      // swipe
-      const stage = document.getElementById('stage');
-      stage.addEventListener('pointerdown', e => {sx = e.clientX;});
-      stage.addEventListener('pointerup', e => {if (sx !== null && Math.abs(e.clientX - sx) > 50) go(e.clientX < sx ? 1 : -1); sx = null;});
+      window.addEventListener('scroll', onScroll, { passive: true });
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => scrollToCard(Number(tab.dataset.idx)));
+      });
+      window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') scrollToCard(cur + 1);
+        if (e.key === 'ArrowLeft') scrollToCard(cur - 1);
+      });
     })();
   </script>
 </body>
