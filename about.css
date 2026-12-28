@@ -238,6 +238,29 @@ nav a:hover { opacity: .6; }
   z-index: 5;
 }
 
+.pol-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pol-link:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.pol-arrow {
+  display: inline-block;
+  color: #7c44a6;
+  transition: transform 0.2s ease;
+}
+
+.pol-2:hover .pol-arrow {
+  transform: translate(2px, -2px);
+}
+
 /* Handwritten notes on full-width envelope address lines */
 .phil-notes {
   --lh: 36px;

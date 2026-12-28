@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="about-4.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="about.css">
   <link rel="stylesheet" href="mindmap.css">
   <link rel="stylesheet" href="footer.css">
 </head>
@@ -21,7 +21,7 @@
     <a href="index.html#projects">Work</a>
     <a href="playground.html">Playground</a>
     <a href="about.html" aria-current="page">About</a>
-    <a href="https://drive.google.com/file/d/YOUR-RESUME-ID/view" target="_blank" rel="noopener noreferrer">Resume</a>
+    <a href="https://drive.google.com/file/d/1QRKvG-zu4ycWKcvo7mhM4kWAsRjl0ISk/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
   </nav>
 
   <!-- ================= PART 1: SCROLL-DRIVEN LETTER STACK (4 CARDS) ================= -->
@@ -58,7 +58,8 @@
         <!-- ===== LETTER 2: TAGLINE ===== -->
         <article class="card" style="--c:#dff7c4; --ink:#4d2d73; --stamp:#c397e5;">
           <div class="text">
-            <p class="lead">i’m an Experience Designer &amp; Creative Technologist creating interactive experiences where
+            <p class="lead">i’m an Experience Designer &amp; Creative Technologist creating interactive experiences
+              where
               storytelling, technology, and play meet.</p>
           </div>
           <svg class="stamp" viewBox="0 0 80 92" aria-hidden="true">
@@ -154,10 +155,12 @@
             </figure>
 
             <figure class="phil-pol pol-2">
-              <div class="photo">
-                <img src="Assets/encore-cover.png" alt="Encore pre-show theatrical experience" loading="lazy">
-              </div>
-              <figcaption>But more things could be.</figcaption>
+              <a href="encore.html" class="pol-link" aria-label="View Encore project case study">
+                <div class="photo">
+                  <img src="Assets/encore-cover.png" alt="Encore pre-show theatrical experience" loading="lazy">
+                </div>
+                <figcaption>But more things could be.</figcaption>
+              </a>
             </figure>
           </div>
 
@@ -254,7 +257,8 @@
 
         <figure class="board-polaroid" style="--tilt:1.8deg;">
           <span class="award-seal">commendation</span>
-          <div class="photo"><img src="Assets/about/universal.jpeg" alt="Thrill Design Competition" loading="lazy"></div>
+          <div class="photo"><img src="Assets/about/universal.jpeg" alt="Thrill Design Competition" loading="lazy">
+          </div>
           <figcaption>
             <strong>thrill design competition</strong>
             <span>Toronto Metropolitan University’s competition with our CMU Theme Park Engineering Group team — won
@@ -264,7 +268,8 @@
 
         <figure class="board-polaroid" style="--tilt:-1.4deg;">
           <span class="award-seal">1st place ★</span>
-          <div class="photo"><img src="Assets/about/hadesbooth.jpeg" alt="CMU Spring Carnival Booth" loading="lazy"></div>
+          <div class="photo"><img src="Assets/about/hadesbooth.jpeg" alt="CMU Spring Carnival Booth" loading="lazy">
+          </div>
           <figcaption>
             <strong>cmu spring carnival booth</strong>
             <span>Built with the Theme Park Engineering Group on the Game Design and Animatronics teams — our booth
@@ -328,7 +333,8 @@
         </figure>
 
         <figure class="board-polaroid" style="--tilt:1.6deg;">
-          <div class="photo"><img src="Assets/about/theatre.jpeg" alt="Pittsburgh Cultural District theatre" loading="lazy"></div>
+          <div class="photo"><img src="Assets/about/theatre.jpeg" alt="Pittsburgh Cultural District theatre"
+              loading="lazy"></div>
           <figcaption>
             <strong>live theatre</strong>
             <span>I am always fascinated by and love theatre productions, and you can always find me around
@@ -580,7 +586,7 @@
 
         mover.classList.add(dir > 0 ? 'fly' : 'pull');
         cur = target;
-        cards.forEach((c, k) => { if (c !== mover) place(c, k); });
+        cards.forEach((c, k) => {if (c !== mover) place(c, k);});
         sync();
 
         animTimer = setTimeout(() => {
@@ -595,7 +601,7 @@
         const runwayTop = window.scrollY + rect.top;
         const scrollable = runway.offsetHeight - window.innerHeight;
         const targetY = runwayTop + (n > 1 ? (idx / (n - 1)) * scrollable : 0);
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        window.scrollTo({top: targetY, behavior: 'smooth'});
       }
 
       let ticking = false;
@@ -617,7 +623,7 @@
       cards.forEach(place);
       sync();
 
-      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('scroll', onScroll, {passive: true});
       tabs.forEach(tab => {
         tab.addEventListener('click', () => scrollToCard(Number(tab.dataset.idx)));
       });
