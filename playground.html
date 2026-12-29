@@ -23,32 +23,88 @@
     <a href="https://drive.google.com/file/d/1QRKvG-zu4ycWKcvo7mhM4kWAsRjl0ISk/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Resume</a>
   </nav>
 
-  <main class="pg">
+  <main class="pg table size-large">
     <h1>playground</h1>
     <p class="lede">experiments, tools and side projects.</p>
-
-    <!-- to add a project: copy one <a class="pol"> block, change the text and the link, and put a photo path in src -->
-    <div class="wall">
-      <a class="pol" href="touchdesigner.html" style="--r:-4deg; --i:0">
-        <div class="photo"><img src="" alt=""></div>
-        <h3>Butterfly Garden</h3>
-        <p>Butterflies that follow the flower you hold</p>
-        <div class="tags"><span>TouchDesigner</span><span>MediaPipe</span></div>
-      </a>
-      <a class="pol" href="legomaps.html" style="--r:3deg; --i:1">
-        <div class="photo"><img src="" alt=""></div>
-        <h3>Lego Projection Mapping</h3>
-        <p>Tell stories on your own Lego sets</p>
-        <div class="tags"><span>Projection</span><span>HeavyM</span></div>
-      </a>
-      <a class="pol" href="fabrication.html" style="--r:-2deg; --i:2">
-        <div class="photo"><img src="" alt=""></div>
-        <h3>Titanic Props</h3>
-        <p>Figma designs and 3D-printed pre-show props</p>
-        <div class="tags"><span>Fabrication</span><span>Fusion 360</span></div>
-      </a>
-    </div>
+    <div id="wall"></div>
   </main>
+
+  <script>
+    /* ===== EDIT YOUR CONTENT HERE =====
+       P(title, one-line description, [tags], link to the project page, optional photo path)
+       These are the same lines as on your homepage, so you can cut and paste between the two. */
+    const P = (title, desc, tags, href, image = '') => ({ title, desc, tags, href, image });
+
+    const groups = [
+      { label: 'interactive experiments', color: 'theatre', projects: [
+        P("Butterfly Garden", "A museum prototype where butterflies follow the flower a guest is holding.", ["TouchDesigner", "MediaPipe", "Programming"], "touchdesigner.html", 'Assets/td_cover.gif'),
+        P("Lego Projection Mapping", "Storytelling and custom art projected onto your own Lego sets.", ["Projection", "TouchDesigner", "HeavyM"], "legomaps.html", 'Assets/Lego/prideCover.gif'),
+        P("Arduino Pulse Animation", "An 8x8 LED animation that changes pace with live pulse sensor data.", ["Arduino", "Creative coding"], "arduino.html", 'Assets/workingvid.gif')
+      ] },
+      { label: 'alt controllers', color: 'games', projects: [
+        P("Treasure Falls", "A two-player game played with dance mats as controllers.", ["Unity", "C#", "DDR pads"], "treasurefalls.html", 'Assets/Treasure Falls.PNG'),
+        P("The Cat Meow Spa", "Bathe a cat using Microsoft Xbox Adaptive Controllers.", ["Unity", "C#", "Adaptive"], "thecatmeowspa.html", 'Assets/CatMeowSpa.png')
+      ] },
+      { label: 'tools & tech art', color: 'extras', projects: [
+        P("Scene Scatter Tool", "A Maya tool that builds archeological ruins from arches and pillars at varying decay.", ["Maya", "Python", "Pipeline"], "scene-scatter-tool.html", 'Assets/mayacover.png'),
+        P("Programming Natural Variety", "A procedural grass tool where artists tune colour, size, curve and density.", ["Maya", "Python", "Procedural"], "naturalvariety.html", 'Assets/mayacover2.png')
+      ] },
+      { label: 'making & visual design', color: 'museum', projects: [
+        P("Props Fabrication", "Figma designs and 3D-printed props for the Titanic the Musical pre-show.", ["Figma", "Fusion 360", "3D printing"], "fabrication.html", 'Assets/fabrication-cover.png'),
+        P("Game UI Explorations", "Diegetic HUDs, menus, motion design and prototypes across genres.", ["Figma", "After Effects", "ProtoPie"], "game-ui.html", 'Assets/DW - 2.png'),
+        P("Marketing & Social Media", "Posts, banners, posters and flyers for university clubs, as design and media lead.", ["Marketing", "Social", "Figma"], "marketing.html", 'Assets/marketing-cover-1.png')
+      ] }
+    ];
+
+    /* postmarks, using the badges from your projects page: add or remove a page name here */
+    const stamps = {
+      'encore.html': 'Client Project', 'littleowl.html': 'Client Project', 'midway.html': 'Client Project', 'fabrication.html': 'Client Project',
+      'thankyoufor.html': 'Museum Collaborator', 'maskofthereddeath.html': 'Award Winner',
+      'escaperoom.html': 'Showcased 2025', 'darkride.html': 'Showcased 2025', 'thecatmeowspa.html': 'Showcased 2024'
+    };
+
+    /* ink postmarks: a round one for client work, a ticket for the museum, scalloped ones for awards and showcases */
+    const postmark = (text, id) => {
+      const scallop = (rx, ry) => Array.from({length: 48}, (_, i) => {
+        const a = i / 48 * Math.PI * 2, k = i % 2 ? .92 : 1;
+        return (50 + rx * k * Math.cos(a)).toFixed(1) + ',' + (50 + ry * k * Math.sin(a)).toFixed(1);
+      }).join(' ');
+      const t = (y, words, cls = '') => `<text class="${cls}" x="50" y="${y}">${words}</text>`;
+      const wrap = (cls, label, art) => `<span class="postmark ${cls}"><span class="sr-only">${label}</span><svg viewBox="0 0 100 100" aria-hidden="true">${art}</svg></span>`;
+      if (text === 'Award Winner') return wrap('award', text,
+        `<polygon class="paper" points="${scallop(43, 43)}"/><circle cx="50" cy="50" r="33"/>${t(35, '★ ★ ★')}${t(52, 'AWARD', 'big')}${t(66, 'WINNER')}`);
+      if (text.startsWith('Showcased')) {
+        const year = text.split(' ')[1];
+        return wrap('showcase', 'Showcased at CMU Fall Festival ' + year,
+          `<polygon class="paper" points="${scallop(49, 38)}"/>${t(33, 'SHOWCASED', 'small')}${t(46, 'CMU FALL', 'small')}${t(58, 'FESTIVAL', 'small')}${t(74, '✿ ' + year + ' ✿', 'small')}`);
+      }
+      if (text === 'Museum Collaborator') return wrap('museum', text,
+        `<rect class="paper" x="1" y="24" width="98" height="54" rx="10"/><rect x="7" y="30" width="86" height="42" rx="6"/>${t(47, 'MUSEUM', 'big')}${t(63, 'COLLABORATOR', 'small')}`);
+      const key = 'pm-' + id.replace(/\W/g, '');
+      return `<span class="postmark"><span class="sr-only">${text}</span><svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="paper" cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="24"/>
+        <path id="${key}-t" class="guide" d="M19 50a31 31 0 0 1 62 0"/><path id="${key}-b" class="guide" d="M13 50a37 37 0 0 0 74 0"/>
+        <text><textPath href="#${key}-t" startOffset="50%">CLIENT</textPath></text>
+        <text><textPath href="#${key}-b" startOffset="50%">PROJECT</textPath></text>
+        ${t(56, '♥', 'big')}<text class="dot" x="16" y="53">•</text><text class="dot" x="84" y="53">•</text></svg>
+        <svg class="waves" viewBox="0 0 50 40" aria-hidden="true"><path d="M2 8q6-6 12 0t12 0t12 0t12 0M2 20q6-6 12 0t12 0t12 0t12 0M2 32q6-6 12 0t12 0t12 0t12 0"/></svg></span>`;
+    };
+    const card = p => `
+      <a class="card" href="${p.href}">
+        <div class="photo">${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : ''}</div>
+        ${stamps[p.href] ? postmark(stamps[p.href], p.href) : ''}
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="tags">${p.tags.filter(t => !(stamps[p.href] && /client project|award|fall festival/i.test(t))).map(t => `<span>${t}</span>`).join('')}</div>
+      </a>`;
+
+    document.getElementById('wall').innerHTML = groups.map(g => `
+      <section class="shelf" style="--c:var(--${g.color})">
+        <h2>${g.label}</h2>
+        <div class="cards">${g.projects.map(card).join('')}</div>
+      </section>`).join('');
+  </script>
+
 
   <!-- ============ COPY FROM HERE (footer markup) ============ -->
   <footer class="footer" id="footer">
