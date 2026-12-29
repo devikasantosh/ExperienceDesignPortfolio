@@ -1,0 +1,16 @@
+/* Test version of the playground in the project-page colours.
+   It loads your playground.css (so your 80px padding carries over) and only changes colours. */
+@import url('playground.css');
+
+:root { --bg: #f8f9ff; --pink: #c677a5; --pink-deep: #a8286d; --ink: #1e1e1e; }
+
+body { background: var(--bg); color: var(--ink); position: relative; z-index: 0; }
+body::before {                                   /* the same fading grid as the project pages */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 600px; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(0,0,0,.35) 0 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.35) 0 1px, transparent 1px);
+  background-size: 80px 80px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+}
+nav { background: rgba(255,255,255,.85); box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+.pg h1, .pg .lede { color: var(--pink); }
+#wall .card { box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+#wall .card:hover, #wall .card:focus-visible { box-shadow: 0 0 0 3px var(--c), 0 10px 20px rgba(0,0,0,.22); }

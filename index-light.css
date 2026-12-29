@@ -1,0 +1,24 @@
+/* Test version of the homepage in the project-page colours.
+   It loads your table-new.css and only changes colours. */
+@import url('table-new.css');
+
+body { background-color: #f8f9ff; color: #1e1e1e;
+  background-image: linear-gradient(to right, rgba(0,0,0,.14) 0 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.14) 0 1px, transparent 1px);
+  background-size: 80px 80px; }
+nav { background: rgba(255,255,255,.88); box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+
+/* landing text: the envelope colours, deepened so they read on white */
+.hero h1 .hi { color: #c677a5; }
+.hero h1 .name { color: #a8286d; }
+.hero h2, .hero p { color: #1e1e1e; }
+.hero h2 .role-theatre { color: --museum; }
+.hero h2 .role-extras { color: #c677a5; }
+
+/* pale envelopes need a little more lift on a light page */
+.hero-env { box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+.hero::after { background: linear-gradient(transparent, rgba(0,0,0,.1)); border-bottom-color: rgba(0,0,0,.1); }
+.art { filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
+.side h2 { color: color-mix(in srgb, var(--c) 55%, #2b1030); }
+
+.card, .filters button { box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.filters button:focus-visible { outline-color: #a8286d; }
