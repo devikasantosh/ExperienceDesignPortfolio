@@ -248,3 +248,26 @@ nav a:hover { opacity: .65; }
 .filters button[aria-pressed="true"] { background: var(--museum); box-shadow: 0 0 0 3px var(--museum), 0 4px 10px rgba(0,0,0,.35); }
 .filters button:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
 .card[hidden], .group[hidden] { display: none !important; }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}

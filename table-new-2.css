@@ -233,3 +233,26 @@ nav a:hover { opacity: .65; }
   .hero::after { display: none; }
   .hero-env { bottom: auto; }
 }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}

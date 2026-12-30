@@ -22,3 +22,26 @@ nav { background: rgba(255,255,255,.88); box-shadow: 0 2px 12px rgba(0,0,0,.18);
 
 .card, .filters button { box-shadow: 0 6px 14px rgba(0,0,0,.18); }
 .filters button:focus-visible { outline-color: #a8286d; }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}

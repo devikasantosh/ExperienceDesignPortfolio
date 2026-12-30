@@ -472,3 +472,26 @@ html, body {
   z-index: calc(10 - var(--p, 0));
   transition: transform .48s cubic-bezier(.3,1.15,.4,1);
 }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}

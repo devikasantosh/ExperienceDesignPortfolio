@@ -194,3 +194,25 @@ nav a:hover { opacity: .65; }
   .stage { height: auto; display: flex; flex-direction: column; align-items: center; gap: 120px; padding: 110px 0 40px; }
   .slot { --ew: min(80vw, 420px); position: relative; left: auto; top: auto; translate: none; }
 }
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}

@@ -25,3 +25,26 @@
 #wall .postmark .waves { display: none; }
 @media (max-width: 480px) { #wall { gap: 24px 12px; } #wall .card { width: calc(50% - 8px); } }
 @media (min-width: 1200px) { #wall { gap: 30px 14px; max-width: 1012px; } }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}

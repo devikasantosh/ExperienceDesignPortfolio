@@ -157,3 +157,26 @@ figcaption, .as-block > figcaption { text-align: center; display: block; font-si
 }
 @media (max-width: 520px) { .as-compare, .as-options, .as-row--2 { grid-template-columns: 1fr; } .as-row--fit { flex-direction: column; } }
 .head .client { font-size: 14px; line-height: 1.6; margin-top: 14px; }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}
