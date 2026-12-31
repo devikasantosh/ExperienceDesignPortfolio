@@ -109,3 +109,29 @@
 @media (prefers-reduced-motion: reduce) {
   .mailbox, .mailbox .flag, .mailbox .door, .pc-lines a, .letter, .letter.fall { transition: none; }
 }
+
+:root {--pink: #c677a5; --pink-deep: #a8286d; --ink: #1e1e1e; }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink) var(--bg, #f8f9ff);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg, #f8f9ff);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 999px;
+  border: 2px solid var(--bg, #f8f9ff);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}
+
