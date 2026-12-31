@@ -2,10 +2,10 @@
    Open any page with ?test=1 to show the panel.
    Share links: ?theme=dark|light  &grid=s|m|l  &len=long|short */
 (function () {
-  // long and short file for each page. Add 'playground-short.html' here when you have it.
+  // long and short file for each page
   var PAGES = {
     index:      { long: 'index.html',      short: 'index-light-short.html', dark: 'table-new.css',  light: 'index-light.css' },
-    playground: { long: 'playground.html', short: null,                     dark: 'playground.css', light: 'playground-light.css' },
+    playground: { long: 'playground.html', short: 'playground-short.html', dark: 'playground.css', light: 'playground-light.css' },
     about:      { long: 'about.html',      short: null }
   };
   var SIZES = { s: 40, m: 80, l: 130 };
