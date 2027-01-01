@@ -108,18 +108,8 @@
   .pc-msg input:not(.pc-trap), .pc-msg textarea { font-size: 16px; }   /* 16px stops iPhones zooming in on tap */
   .pc-send { right: 14px; bottom: 30px; }
 
-  .pc-side::before { content: "connect"; display: block; padding: 14px 0 6px; font-size: 18px; font-weight: 700; }
-  .pc-lines { margin: 0; }
-  .pc-lines a { font-size: 15px; }
-  .pc-lines a::before { content: "•"; }
-  .pc-ico { display: none; }
-  .pc-lines a span { font-size: 0; }                                   /* short names instead of full addresses */
-  .pc-lines a span::after { font-size: 15px; }
-  .pc-lines li:nth-child(1) span::after { content: "linkedin"; }
-  .pc-lines li:nth-child(2) span::after { content: "github"; }
-  .pc-lines li:nth-child(3) span::after { content: "behance"; }
-  .pc-lines li:nth-child(4) span::after { content: "email"; }
-
+  .pc-lines { margin-top: 56px; }                                      /* clears the stamp */
+  .pc-lines a { font-size: 13.5px; }
   .footer .ground { display: none; }
   .mailbox { left: 20px; }
   .hint { left: calc(var(--mb-w) + 30px); right: 16px; bottom: calc(var(--ground) + var(--mb-h) * .6); font-size: 13px; }
