@@ -5,11 +5,15 @@
   var bar = document.querySelector('.filters');
   if (!group || !bar) return;
 
-  // Roles listed on a postcard's left side, by link. Cards not listed here show their tags.
-  var ROLES = {};
-  var first = group.querySelector('.card');
-  if (first) ROLES[first.getAttribute('href')] =
-    'Experience\u00a0Designer, Narrative Designer, Experiential Graphic Designer, Prop Fabricator';
+  // ===== EDIT ROLES HERE ===== text on the left side of each featured postcard
+  var ROLES = {
+    // Titanic  (\u00a0 is a space that never breaks onto a new line)
+    'encore.html': 'Experience\u00a0Design, Narrative, Experiential Graphic Design, Prop Fabrication',
+    // Little Owl
+    'littleowl.html': 'UX, UI Design, Concept Art, Prototyping',
+    // Mid-Way
+    'midway.html': 'Production, Fabrication, Playtesting'
+  };
 
   var css = document.createElement('style');
   css.textContent = [
