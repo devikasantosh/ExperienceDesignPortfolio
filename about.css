@@ -500,7 +500,7 @@ html {
 @media (max-width: 700px) {
   .philosophy-postcard {
     container-type: inline-size; isolation: isolate;
-    width: 100%; max-width: 430px; aspect-ratio: 597 / 950;
+    width: 100%; max-width: 430px; aspect-ratio: 597 / 1010;
     margin: 0 auto 24px; padding: 0;
     background: none; box-shadow: none; border-radius: 0; transform: none;
   }
@@ -511,7 +511,7 @@ html {
     box-shadow: 0 2cqw 5cqw rgba(0,0,0,.2); z-index: -1;
   }
   .philosophy-postcard::before { left: 4cqw; top: 6cqw; height: 63cqw; transform: rotate(7deg); }
-  .philosophy-postcard::after  { left: 6cqw; top: 64cqw; height: 84cqw; transform: rotate(-12deg); }
+  .philosophy-postcard::after  { left: 6cqw; top: 64cqw; height: 94cqw; transform: rotate(-12deg); }
 
   .philosophy-postcard .phil-headline { position: absolute; left: 11cqw; top: 13cqw; width: 66cqw; margin: 0; font-size: 5.1cqw; line-height: 1.25; transform: rotate(7deg); }
   .philosophy-postcard .phil-stamp { position: absolute; left: 72cqw; right: auto; top: 16cqw; width: 16cqw; transform: rotate(7deg); }
@@ -526,7 +526,7 @@ html {
 
   .philosophy-postcard .phil-notes {
     --lh: 17px;
-    position: absolute; left: 32cqw; top: 94cqw; width: 57cqw; margin: 0; gap: 0; transform: rotate(-12deg);
+    position: absolute; left: 12cqw; top: 100cqw; width: 76cqw; margin: 0; gap: 0; transform: rotate(-12deg);
   }
   .philosophy-postcard .phil-notes p { font-size: 13px; margin-bottom: var(--lh); }
   .philosophy-postcard .phil-notes p:last-child { margin-bottom: 0; }
