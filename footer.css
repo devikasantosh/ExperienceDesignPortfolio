@@ -106,7 +106,7 @@
   .pc-stamp { top: 14px; right: 14px; width: 36px; }
   .pc-hi { height: auto; margin: 0; padding: 14px 44px 6px 0; font-size: 18px; }
   .pc-msg input:not(.pc-trap), .pc-msg textarea { font-size: 16px; }   /* 16px stops iPhones zooming in on tap */
-  .pc-send { right: 14px; bottom: 30px; }
+  .pc-send { right: 18px; bottom: 15px; }   /* 12px card padding + 3px, sits on the last ruled line */
 
   .pc-lines { margin-top: 56px; }                                      /* clears the stamp */
   .pc-lines a { font-size: 13.5px; }
