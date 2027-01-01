@@ -114,7 +114,7 @@
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--pink) var(--bg, #f8f9ff);
+  scrollbar-color: var(--pink) #f8f9ff;
 }
 
 ::-webkit-scrollbar {
@@ -122,13 +122,13 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg, #f8f9ff);
+  background: #f8f9ff;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--pink);
   border-radius: 999px;
-  border: 2px solid var(--bg, #f8f9ff);
+  border: 2px solid #f8f9ff;
 }
 
 ::-webkit-scrollbar-thumb:hover {

@@ -53,7 +53,7 @@
     var t = theme();
     if (!n && !state.theme) { style.textContent = ''; return; }
     var fade = key === 'playground' && t === 'light';   // its grid lives on body::before
-    n = n || (t === 'dark' ? 40 : key === 'about' ? 130 : 80);
+    n = n || (t === 'dark' ? 40 : 80);
     var alpha = t === 'dark' ? 0.12 : key === 'about' ? 0.4 : fade ? 0.35 : 0.14;
     var width = key === 'about' ? 1.5 : 1;
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + n + "' height='" + n + "'>" +
