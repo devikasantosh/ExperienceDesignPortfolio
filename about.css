@@ -495,3 +495,39 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--pink-deep);
 }
+
+/* ---------- Design philosophy card on phones ---------- */
+@media (max-width: 700px) {
+  .philosophy-postcard {
+    container-type: inline-size; isolation: isolate;
+    width: 100%; max-width: 430px; aspect-ratio: 597 / 950;
+    margin: 0 auto 24px; padding: 0;
+    background: none; box-shadow: none; border-radius: 0; transform: none;
+  }
+  /* the two purple cards */
+  .philosophy-postcard::before,
+  .philosophy-postcard::after {
+    content: ""; position: absolute; width: 88cqw; background: #ddb9f7; border-radius: 4cqw;
+    box-shadow: 0 2cqw 5cqw rgba(0,0,0,.2); z-index: -1;
+  }
+  .philosophy-postcard::before { left: 4cqw; top: 6cqw; height: 63cqw; transform: rotate(7deg); }
+  .philosophy-postcard::after  { left: 6cqw; top: 64cqw; height: 84cqw; transform: rotate(-12deg); }
+
+  .philosophy-postcard .phil-headline { position: absolute; left: 11cqw; top: 13cqw; width: 66cqw; margin: 0; font-size: 5.1cqw; line-height: 1.25; transform: rotate(7deg); }
+  .philosophy-postcard .phil-stamp { position: absolute; left: 72cqw; right: auto; top: 16cqw; width: 16cqw; transform: rotate(7deg); }
+  .philosophy-postcard .phil-lower,
+  .philosophy-postcard .phil-polaroids { display: contents; }
+
+  .philosophy-postcard .phil-pol { position: absolute; width: 27cqw; margin: 0; padding: 2.2cqw 2.2cqw 3cqw; }
+  .philosophy-postcard .phil-pol .photo { margin-bottom: 2cqw; }
+  .philosophy-postcard .phil-pol figcaption { font-size: max(10px, 2.8cqw); line-height: 1.35; }
+  .philosophy-postcard .pol-1 { left: 19cqw; top: 33cqw; transform: none; z-index: 1; }
+  .philosophy-postcard .pol-2 { left: 47cqw; top: 45cqw; transform: rotate(15deg); z-index: 2; }
+
+  .philosophy-postcard .phil-notes {
+    --lh: 17px;
+    position: absolute; left: 32cqw; top: 94cqw; width: 57cqw; margin: 0; gap: 0; transform: rotate(-12deg);
+  }
+  .philosophy-postcard .phil-notes p { font-size: 13px; margin-bottom: var(--lh); }
+  .philosophy-postcard .phil-notes p:last-child { margin-bottom: 0; }
+}
