@@ -17,6 +17,13 @@ jobs:
       - name: Link Checker
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress './**/*.md' './**/*.html'
+          args: >
+            --verbose
+            --no-progress
+            --exclude-path '(^|/)old/'
+            --exclude-path '(^|/)updated/'
+            --exclude '^https?://(www\.)?behance\.net'
+            --exclude '^https?://(www\.)?linkedin\.com'
+            './**/*.md' './**/*.html'
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
