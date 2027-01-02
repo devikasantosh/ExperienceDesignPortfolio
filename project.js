@@ -21,14 +21,24 @@
 /* Highlight active sidebar link */
 const links = [...document.querySelectorAll('.side a:not(.group)')];
 const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.hash === '#' + e.target.id)); });
+  entries.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.hash === '#' + e.target.id)); keepInView(); });
 }, { rootMargin: '-25% 0px -65% 0px' });
 links.forEach(l => { const s = document.querySelector(l.hash); if (s) io.observe(s); });
+
+/* On phones the sidebar is a sideways bar: slide it so the current section stays in view */
+function keepInView() {
+  const link = links.find(l => l.classList.contains('active'));
+  const bar = link && link.closest('.side');
+  if (!bar || bar.scrollWidth <= bar.clientWidth) return;   // not a sideways bar (desktop)
+  const l = link.getBoundingClientRect(), b = bar.getBoundingClientRect();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bar.scrollTo({ left: bar.scrollLeft + (l.left + l.width / 2) - (b.left + b.width / 2), behavior: reduce ? 'auto' : 'smooth' });
+}
 
 /* Image viewer lightbox */
 (function () {
   function initLightbox() {
-    var imgs = [].slice.call(document.querySelectorAll('main img.art-item'));
+    var imgs = [].slice.call(document.querySelectorAll('main img:not(.as-icon):not(.project-gif):not(a img):not(button img)'));
     if (!imgs.length) return;
     var MAX_SCALE = 5;
     var box = document.createElement('div');
